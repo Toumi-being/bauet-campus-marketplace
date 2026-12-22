@@ -17,6 +17,9 @@ php artisan config:clear || true
 php artisan route:clear || true
 php artisan view:clear || true
 
+# Cache config so Apache mod_php always uses the normalized base64 APP_KEY & DB_URL
+php artisan config:cache
+
 # Run migrations safely against persistent Supabase PostgreSQL (never wipes existing data!)
 php artisan migrate --force
 php artisan db:seed --class=DatabaseSeeder --force
