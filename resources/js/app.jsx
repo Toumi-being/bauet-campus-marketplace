@@ -6,13 +6,13 @@ const appName = import.meta.env.VITE_APP_NAME || 'BAUET Campus Marketplace';
 
 createInertiaApp({
     title: (title) => (title ? `${title} — ${appName}` : appName),
-    resolve: (name) => {
-        const pages = import.meta.glob('./Pages/**/*.jsx', { eager: true });
-        const page = pages[`./Pages/${name}.jsx`];
-        if (!page) {
+    resolve: async (name) => {
+        const pages = import.meta.glob('./Pages/**/*.jsx');
+        const loader = pages[`./Pages/${name}.jsx`];
+        if (!loader) {
             throw new Error(`Inertia page not found: ./Pages/${name}.jsx`);
         }
-        return page;
+        return await loader();
     },
     setup({ el, App, props }) {
         createRoot(el).render(

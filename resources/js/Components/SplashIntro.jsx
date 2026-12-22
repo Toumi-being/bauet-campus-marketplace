@@ -14,7 +14,7 @@ export default function SplashIntro() {
         setShow(true);
         sessionStorage.setItem(SPLASH_KEY, '1');
 
-        const timer = setTimeout(() => setShow(false), 1650);
+        const timer = setTimeout(() => setShow(false), 950);
         return () => clearTimeout(timer);
     }, []);
 

@@ -16,25 +16,7 @@ use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 // Root opens directly into the App Marketplace when signed in, or shows the App Onboarding / Landing screen for guests
-Route::get('/', function () {
-    if (auth()->check()) {
-        return redirect()->route('marketplace.index');
-    }
-
-    return \Inertia\Inertia::render('Landing', [
-        'stats' => [
-            'departments' => 8,
-            'activeListings' => \App\Models\Product::where('status', 'available')->count(),
-            'verifiedStudents' => \App\Models\User::where('role', 'student')->where('is_verified', true)->count(),
-        ],
-        'categories' => \App\Models\Category::where('is_active', true)->orderBy('name')->get(['id', 'name', 'slug', 'icon']),
-        'previewProducts' => \App\Models\Product::with('images')
-            ->where('status', 'available')
-            ->latest()
-            ->limit(4)
-            ->get(['id', 'title', 'slug', 'price', 'listing_type', 'item_condition']),
-    ]);
-})->name('home');
+Route::get('/', [MarketplaceController::class, 'landing'])->name('home');
 
 // Guest Authentication Routes
 Route::middleware('guest')->group(function () {

@@ -12,13 +12,17 @@ if [ -n "${APP_KEY:-}" ] && [[ "${APP_KEY}" != base64:* ]]; then
     export APP_KEY="base64:$(php -r 'echo base64_encode(hash("sha256", getenv("APP_KEY"), true));')"
 fi
 
-php artisan storage:link --force || true
-php artisan config:clear || true
-php artisan route:clear || true
-php artisan view:clear || true
+# Fast zero-DB-latency session & local file cache (all user/marketplace data stays permanent in Supabase PostgreSQL)
+export SESSION_DRIVER=cookie
+export CACHE_STORE=file
 
-# Cache config so Apache mod_php always uses the normalized base64 APP_KEY & DB_URL
+php artisan storage:link --force || true
+php artisan optimize:clear || true
+
+# Cache config, routes, and views for maximum PHP response speed
 php artisan config:cache
+php artisan route:cache
+php artisan view:cache
 
 # Run migrations safely against persistent Supabase PostgreSQL (never wipes existing data!)
 php artisan migrate --force

@@ -5,12 +5,39 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Favorite;
 use App\Models\Product;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class MarketplaceController extends Controller
 {
+    public function landing(): Response|RedirectResponse
+    {
+        if (auth()->check()) {
+            return redirect()->route('marketplace.index');
+        }
+
+        $data = Cache::remember('landing_page_data', 60, function () {
+            return [
+                'stats' => [
+                    'departments' => 8,
+                    'activeListings' => Product::where('status', 'available')->count(),
+                    'verifiedStudents' => User::where('role', 'student')->where('is_verified', true)->count(),
+                ],
+                'categories' => Category::where('is_active', true)->orderBy('name')->get(['id', 'name', 'slug', 'icon']),
+                'previewProducts' => Product::with('images')
+                    ->where('status', 'available')
+                    ->latest()
+                    ->limit(4)
+                    ->get(['id', 'title', 'slug', 'price', 'listing_type', 'item_condition']),
+            ];
+        });
+
+        return Inertia::render('Landing', $data);
+    }
     public function index(Request $request): Response
     {
         $user = $request->user();

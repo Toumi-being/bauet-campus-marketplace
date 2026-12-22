@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Message;
 use App\Models\Notification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -21,16 +22,25 @@ class HandleInertiaRequests extends Middleware
     {
         $user = $request->user();
 
-        $unreadNotifications = 0;
-        $unreadMessages = 0;
+        $counts = ['notifications' => 0, 'messages' => 0];
         if ($user) {
-            $unreadNotifications = Notification::where('user_id', $user->id)
-                ->where('is_read', false)
-                ->count();
-            $unreadMessages = Message::where('receiver_id', $user->id)
-                ->where('is_read', false)
-                ->count();
+            $counts = Cache::remember("nav_counts_u{$user->id}", 15, function () use ($user) {
+                return [
+                    'notifications' => Notification::where('user_id', $user->id)
+                        ->where('is_read', false)
+                        ->count(),
+                    'messages' => Message::where('receiver_id', $user->id)
+                        ->where('is_read', false)
+                        ->count(),
+                ];
+            });
         }
+
+        $navCategories = Cache::remember('nav_categories_active', 3600, function () {
+            return Category::where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name', 'slug', 'icon']);
+        });
 
         return [
             ...parent::share($request),
@@ -50,13 +60,8 @@ class HandleInertiaRequests extends Middleware
                     'status' => $user->status,
                 ] : null,
             ],
-            'counts' => [
-                'notifications' => $unreadNotifications,
-                'messages' => $unreadMessages,
-            ],
-            'navCategories' => Category::where('is_active', true)
-                ->orderBy('name')
-                ->get(['id', 'name', 'slug', 'icon']),
+            'counts' => $counts,
+            'navCategories' => $navCategories,
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
