@@ -1,0 +1,142 @@
+import { Link, router } from '@inertiajs/react';
+import { motion } from 'framer-motion';
+import { Heart, Repeat, Gift, SearchCheck, Tag } from 'lucide-react';
+
+const TYPE_META = {
+    sell: { label: 'For Sale', cls: 'bg-[#FA5A39] text-white', Icon: Tag },
+    exchange: { label: 'Swap', cls: 'bg-gradient-unx-purple text-white', Icon: Repeat },
+    giveaway: { label: 'Free', cls: 'bg-[#FC7152] text-white', Icon: Gift },
+    wanted: { label: 'Wanted', cls: 'bg-[#6537EB] text-white', Icon: SearchCheck },
+};
+
+const CONDITION_LABELS = {
+    new: 'New',
+    like_new: 'Like New',
+    good: 'Good',
+    fair: 'Fair',
+    used: 'Used',
+};
+
+const STATUS_BADGE = {
+    reserved: { label: 'Reserved', cls: 'bg-amber-100 text-amber-800' },
+    sold: { label: 'Sold', cls: 'bg-slate-200 text-slate-700' },
+    exchanged: { label: 'Swapped', cls: 'bg-purple-100 text-[#6537EB]' },
+    closed: { label: 'Closed', cls: 'bg-slate-200 text-slate-600' },
+    removed: { label: 'Removed', cls: 'bg-rose-100 text-rose-700' },
+};
+
+export default function ProductCard({ product, index = 0, showFavorite = true }) {
+    const typeInfo = TYPE_META[product.listing_type] || TYPE_META.sell;
+    const TypeIcon = typeInfo.Icon;
+    const primaryImage = product.images?.[0]?.image_path || null;
+    const statusBadge = product.status !== 'available' ? STATUS_BADGE[product.status] : null;
+    const initials = (product.seller?.full_name || 'BS')
+        .split(' ')
+        .map((w) => w[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+
+    const handleToggleFavorite = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        router.post(`/favorites/${product.id}/toggle`, {}, { preserveScroll: true });
+    };
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, delay: Math.min(index * 0.03, 0.18) }}
+            className="card-unx group flex flex-col overflow-hidden"
+        >
+            <Link href={`/products/${product.slug}`} className="flex flex-col flex-1">
+                {/* Clean Photo Thumbnail (UniExchange In-App Style) */}
+                <div className="relative aspect-[4/3] w-full bg-[#F8F9FA] overflow-hidden">
+                    {primaryImage ? (
+                        <img
+                            src={primaryImage}
+                            alt={product.title}
+                            className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                        />
+                    ) : (
+                        <div className="h-full w-full flex flex-col items-center justify-center bg-gradient-to-br from-[#6537EB]/8 via-[#B033DB]/6 to-[#FA5A39]/8 text-[#6537EB]/55">
+                            <TypeIcon className="w-10 h-10 mb-1.5" />
+                            <span className="text-xs font-semibold text-[#666666]">BAUET Campus Item</span>
+                        </div>
+                    )}
+
+                    {/* Subtle Type Pill (only when non-sell or status badge) */}
+                    {product.listing_type !== 'sell' && (
+                        <span className={`absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-sm ${typeInfo.cls}`}>
+                            <TypeIcon className="w-3 h-3" />
+                            {typeInfo.label}
+                        </span>
+                    )}
+
+                    {statusBadge && (
+                        <span className={`absolute bottom-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${statusBadge.cls}`}>
+                            {statusBadge.label}
+                        </span>
+                    )}
+                </div>
+
+                {/* UniExchange Metadata Block: Title + Coral Price + Condition/Category + Initials & Heart */}
+                <div className="flex flex-1 flex-col p-3.5">
+                    <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                            <h3 className="text-[15px] font-bold text-[#333333] truncate group-hover:text-[#6537EB] transition-colors">
+                                {product.title}
+                            </h3>
+                            <div className="mt-0.5">
+                                {product.listing_type === 'giveaway' ? (
+                                    <span className="font-display text-base font-extrabold text-[#FA5A39]">FREE</span>
+                                ) : product.listing_type === 'exchange' ? (
+                                    <span className="font-display text-sm font-extrabold text-[#6537EB]">Open to Swap</span>
+                                ) : (
+                                    <span className="font-display text-base font-extrabold text-[#FA5A39]">
+                                        ৳{Number(product.price || 0).toLocaleString()}
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Circular Seller Initials Badge (UniExchange style) */}
+                        <div
+                            title={`${product.seller?.full_name || 'BAUET Student'} (${product.seller?.department || 'BAUET'})`}
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#6537EB]/12 text-[11px] font-extrabold text-[#6537EB]"
+                        >
+                            {initials}
+                        </div>
+                    </div>
+
+                    <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div className="min-w-0 text-xs text-[#888888] truncate">
+                            <span className="font-medium text-[#666666]">
+                                {CONDITION_LABELS[product.item_condition] || product.item_condition}
+                            </span>
+                            <span className="mx-1.5">•</span>
+                            <span>{product.category?.name || 'Campus'}</span>
+                        </div>
+
+                        {showFavorite && (
+                            <button
+                                type="button"
+                                onClick={handleToggleFavorite}
+                                aria-label={product.is_favorited ? 'Remove from wishlist' : 'Add to wishlist'}
+                                className={`p-1 rounded-full transition shrink-0 ${
+                                    product.is_favorited
+                                        ? 'text-[#FA5A39]'
+                                        : 'text-[#888888] hover:text-[#FA5A39]'
+                                }`}
+                            >
+                                <Heart className={`w-4 h-4 ${product.is_favorited ? 'fill-current' : ''}`} />
+                            </button>
+                        )}
+                    </div>
+                </div>
+            </Link>
+        </motion.div>
+    );
+}

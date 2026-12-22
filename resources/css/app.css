@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.jsx';
+
+:root {
+    --unx-primary: #6537eb;
+    --unx-primary-light: #b033db;
+    --unx-primary-dark: #d34478;
+    --unx-secondary: #fc7152;
+    --unx-accent: #fa5a39;
+    --unx-accent-light: #e84852;
+    --unx-bg: #ffffff;
+    --unx-bg-alt: #f8f9fa;
+    --unx-text-dark: #333333;
+    --unx-text-light: #666666;
+    --unx-text-muted: #888888;
+    --unx-border: #e5e7eb;
+    --unx-gradient-purple: linear-gradient(135deg, #6537eb, #b033db);
+    --unx-gradient-coral: linear-gradient(135deg, #e84852, #fa5a39);
+    --unx-gradient-brand: linear-gradient(135deg, #6537eb 0%, #b033db 25%, #d34478 50%, #fc7152 75%, #e84852 100%);
+}
+
+@theme {
+    --font-sans: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Poppins', 'Hind Siliguri', sans-serif;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--unx-bg);
+        color: var(--unx-text-dark);
+        line-height: 1.6;
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+    }
+
+    button:not(:disabled),
+    a[href] {
+        cursor: pointer;
+    }
+}
+
+.text-gradient-unx {
+    background: var(--unx-gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bg-gradient-unx-coral {
+    background: var(--unx-gradient-coral);
+}
+
+.bg-gradient-unx-purple {
+    background: var(--unx-gradient-purple);
+}
+
+.btn-unx-primary {
+    background: var(--unx-gradient-coral);
+    color: #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 5px 15px rgba(232, 72, 82, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.btn-unx-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(232, 72, 82, 0.38);
+}
+
+.btn-unx-secondary {
+    background: rgba(255, 255, 255, 0.95);
+    color: #d34478;
+    border: 2px solid #fc7152;
+    border-radius: 9999px;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.btn-unx-secondary:hover {
+    background: #fff5f2;
+    transform: translateY(-2px);
+}
+
+.btn-unx-purple {
+    background: var(--unx-gradient-purple);
+    color: #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 5px 15px rgba(101, 55, 235, 0.26);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-unx-purple:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(101, 55, 235, 0.36);
+}
+
+.glass-nav-unx {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+}
+
+.card-unx {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #f0f0f3;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-unx:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 38px rgba(0, 0, 0, 0.12);
+}
+
+.cat-tile-unx {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+}
+.cat-tile-unx:hover,
+.cat-tile-unx.active {
+    background: var(--unx-gradient-purple);
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(101, 55, 235, 0.25);
+}
+
+.feature-bar-top {
+    position: relative;
+    overflow: hidden;
+}
+.feature-bar-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--unx-gradient-purple);
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+.animate-float-slow {
+    animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+/* Hide scrollbar cleanly on horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
