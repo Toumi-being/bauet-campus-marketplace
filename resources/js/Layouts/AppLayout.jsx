@@ -12,10 +12,10 @@ import {
     Repeat,
     ShoppingBag,
     Home,
-    Menu,
-    X,
     ChevronDown,
     GraduationCap,
+    Menu,
+    X,
 } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
 import InstallAppBanner from '@/Components/InstallAppBanner';
@@ -39,36 +39,38 @@ export default function AppLayout({ children, searchInitial = '' }) {
     };
 
     return (
-        <div className="min-h-screen flex flex-col bg-white text-[#333333] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0 relative overflow-x-hidden">
+        <div className="min-h-screen flex flex-col bg-[#F8F9FB] md:bg-white text-[#333333] pb-[calc(5.2rem+env(safe-area-inset-bottom))] md:pb-0 relative overflow-x-hidden">
             <FlashToast />
             <InstallAppBanner />
 
-            {/* Subtle UniExchange Pastel Decorative Blobs */}
-            <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+            {/* Subtle Pastel Blobs (Desktop) */}
+            <div className="hidden md:block pointer-events-none fixed inset-0 -z-10 overflow-hidden">
                 <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#6537EB] opacity-[0.045] blur-3xl" />
                 <div className="absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-[#FA5A39] opacity-[0.045] blur-3xl" />
-                <div className="absolute bottom-10 left-1/4 h-72 w-72 rounded-full bg-[#FC7152] opacity-[0.04] blur-3xl" />
             </div>
 
-            {/* Frosted Glass Sticky Navbar */}
-            <header className="sticky top-0 z-40 glass-nav-unx">
+            {/* Native App Top Header */}
+            <header className="sticky top-0 z-40 glass-nav-unx border-b border-slate-100">
                 <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-                    <div className="flex h-16 sm:h-[70px] items-center justify-between gap-2.5 sm:gap-4">
-                        {/* UniExchange-style Brand */}
+                    <div className="flex h-14 sm:h-[68px] items-center justify-between gap-2.5 sm:gap-4">
+                        {/* App Brand */}
                         <Link href="/marketplace" className="flex items-center gap-2 shrink-0">
-                            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs tracking-tight shadow-md shadow-[#6537EB]/25">
+                            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#6537EB] via-[#B033DB] to-[#FA5A39] text-white font-display font-black text-xs tracking-tight shadow-md shadow-[#6537EB]/25">
                                 BX
                             </div>
-                            <div className="leading-none">
-                                <span className="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-gradient-unx">
+                            <div className="leading-tight">
+                                <span className="font-display text-[17px] sm:text-xl font-extrabold tracking-tight text-gradient-unx block">
                                     BAUETExchange
+                                </span>
+                                <span className="md:hidden text-[10px] font-bold text-[#888888] block -mt-0.5">
+                                    Campus App
                                 </span>
                             </div>
                         </Link>
 
-                        {/* Search Bar */}
+                        {/* Desktop Search Bar */}
                         {user && (
-                            <form onSubmit={handleSearch} className="flex-1 max-w-lg hidden sm:block">
+                            <form onSubmit={handleSearch} className="flex-1 max-w-lg hidden md:block">
                                 <div className="relative">
                                     <Search className="w-4 h-4 text-[#6537EB] absolute left-4 top-1/2 -translate-y-1/2" />
                                     <input
@@ -89,16 +91,14 @@ export default function AppLayout({ children, searchInitial = '' }) {
                                     href="/marketplace?type=exchange"
                                     className="inline-flex items-center gap-1.5 rounded-full border border-[#FC7152] bg-white px-3.5 py-1.5 text-xs font-bold text-[#D34478] hover:bg-[#FFF5F2] transition"
                                 >
-                                    <Repeat className="w-3.5 h-3.5" />
-                                    Swap
+                                    <Repeat className="w-3.5 h-3.5" /> Swap
                                 </Link>
 
                                 <Link
                                     href="/products/create"
                                     className="btn-unx-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold"
                                 >
-                                    <Plus className="w-4 h-4" />
-                                    Post Item
+                                    <Plus className="w-4 h-4" /> Post Item
                                 </Link>
 
                                 <Link
@@ -198,27 +198,40 @@ export default function AppLayout({ children, searchInitial = '' }) {
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex items-center gap-3">
-                                <Link href="/login" className="text-sm font-semibold text-[#333333] hover:text-[#6537EB] transition">
+                            <div className="flex items-center gap-2.5">
+                                <Link href="/login" className="text-xs sm:text-sm font-bold text-[#333333] hover:text-[#6537EB]">
                                     Log In
                                 </Link>
-                                <Link href="/register" className="btn-unx-primary px-5 py-2 text-sm font-bold">
+                                <Link href="/register" className="btn-unx-primary px-4 py-1.5 text-xs sm:text-sm font-bold">
                                     Join Free
                                 </Link>
                             </div>
                         )}
 
-                        {/* Mobile Quick Actions + Menu Button */}
+                        {/* Mobile App Top-Right Quick Icons (Exact UniExchange App Header) */}
                         {user && (
                             <div className="flex md:hidden items-center gap-1.5">
                                 <Link
+                                    href="/marketplace?type=exchange"
+                                    className="inline-flex items-center gap-1 rounded-full border border-[#FC7152] bg-[#FFF5F2] px-2.5 py-1 text-[11px] font-extrabold text-[#D34478]"
+                                >
+                                    <Repeat className="w-3 h-3" /> Swap
+                                </Link>
+                                <Link
+                                    href="/favorites"
+                                    aria-label="Wishlist"
+                                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#6537EB]/8 text-[#6537EB]"
+                                >
+                                    <Heart className="w-4 h-4" />
+                                </Link>
+                                <Link
                                     href="/notifications"
                                     aria-label="Notifications"
-                                    className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#6537EB]/8 text-[#6537EB]"
+                                    className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#6537EB]/8 text-[#6537EB]"
                                 >
                                     <Bell className="w-4 h-4" />
                                     {counts?.notifications > 0 && (
-                                        <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FA5A39] px-1 text-[10px] font-bold text-white">
+                                        <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FA5A39] px-1 text-[9px] font-bold text-white">
                                             {counts.notifications > 9 ? '9+' : counts.notifications}
                                         </span>
                                     )}
@@ -226,131 +239,147 @@ export default function AppLayout({ children, searchInitial = '' }) {
                                 <button
                                     type="button"
                                     onClick={() => setMenuOpen((v) => !v)}
-                                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8F9FA] text-[#333333]"
-                                    aria-label="Toggle menu"
+                                    className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-[#333333]"
+                                    aria-label="More options"
                                 >
-                                    {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                                    {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
                                 </button>
                             </div>
                         )}
                     </div>
 
-                    {/* Dedicated Mobile Search Row */}
+                    {/* Native Mobile Search Pill */}
                     {user && (
-                        <form onSubmit={handleSearch} className="sm:hidden pb-2.5">
+                        <form onSubmit={handleSearch} className="md:hidden pb-2.5">
                             <div className="relative">
                                 <Search className="w-4 h-4 text-[#6537EB] absolute left-3.5 top-1/2 -translate-y-1/2" />
                                 <input
                                     type="text"
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    placeholder="Search books, calculators, bikes..."
-                                    className="w-full rounded-full border border-slate-200 bg-[#F8F9FA] pl-10 pr-4 py-2 text-xs text-[#333333] placeholder:text-[#888888] focus:bg-white focus:border-[#6537EB] focus:outline-none"
+                                    placeholder="Search BAUET books, gadgets, bikes..."
+                                    className="w-full rounded-2xl border border-slate-200/80 bg-[#F3F4F8] pl-10 pr-4 py-2 text-xs font-medium text-[#333333] placeholder:text-[#888888] focus:bg-white focus:border-[#6537EB] focus:outline-none"
                                 />
                             </div>
                         </form>
                     )}
                 </div>
 
-                {/* Mobile Drawer */}
+                {/* Mobile Quick Action Sheet */}
                 {user && menuOpen && (
-                    <div className="md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1 shadow-lg">
-                        <form onSubmit={handleSearch} className="mb-2 sm:hidden">
-                            <input
-                                type="text"
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Search campus items..."
-                                className="w-full rounded-full border border-slate-200 bg-[#F8F9FA] px-4 py-2 text-sm"
-                            />
-                        </form>
-                        <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#333333] hover:bg-[#F8F9FA]">My Dashboard</Link>
-                        <Link href="/requests" onClick={() => setMenuOpen(false)} className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#333333] hover:bg-[#F8F9FA]">Buy &amp; Exchange Requests</Link>
-                        <Link href="/transactions" onClick={() => setMenuOpen(false)} className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#333333] hover:bg-[#F8F9FA]">Campus Transactions</Link>
-                        <Link href="/notifications" onClick={() => setMenuOpen(false)} className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#333333] hover:bg-[#F8F9FA]">Notifications {counts?.notifications > 0 ? `(${counts.notifications})` : ''}</Link>
-                        <Link href="/profile/edit" onClick={() => setMenuOpen(false)} className="block px-3 py-2 rounded-xl text-sm font-semibold text-[#333333] hover:bg-[#F8F9FA]">Edit Profile</Link>
+                    <div className="md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1 shadow-xl rounded-b-3xl">
+                        <div className="px-3 py-2 mb-1 rounded-2xl bg-[#F8F9FA] flex items-center justify-between">
+                            <div>
+                                <div className="text-xs font-extrabold text-[#333333]">{user.full_name}</div>
+                                <div className="text-[11px] text-[#666666]">{user.department} • {user.student_id}</div>
+                            </div>
+                            <span className="rounded-full bg-[#6537EB]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#6537EB]">Verified</span>
+                        </div>
+                        <Link href="/transactions" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#333333] hover:bg-[#F8F9FA]">
+                            <ShoppingBag className="w-4 h-4 text-[#FA5A39]" /> Campus Transactions &amp; Payments
+                        </Link>
+                        <Link href="/profile/edit" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#333333] hover:bg-[#F8F9FA]">
+                            <GraduationCap className="w-4 h-4 text-[#6537EB]" /> Edit Student Profile
+                        </Link>
                         {user.role === 'admin' && (
-                            <Link href="/admin" onClick={() => setMenuOpen(false)} className="block px-3 py-2 rounded-xl text-sm font-bold text-[#6537EB] hover:bg-[#6537EB]/10">Admin Console</Link>
+                            <Link href="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-[#6537EB] bg-[#6537EB]/8">
+                                <Shield className="w-4 h-4" /> Open Admin Console
+                            </Link>
                         )}
-                        <button type="button" onClick={handleLogout} className="w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-[#E84852] hover:bg-rose-50">
-                            Sign Out
+                        <button type="button" onClick={handleLogout} className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-[#E84852] hover:bg-rose-50">
+                            <LogOut className="w-4 h-4" /> Sign Out
                         </button>
                     </div>
                 )}
             </header>
 
-            {/* Main Content */}
+            {/* Main App Viewport */}
             <main className="flex-1">{children}</main>
 
-            {/* UniExchange-style Dark Charcoal Footer (#1A1A1A) */}
-            <footer className="mt-16 bg-[#1A1A1A] text-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-white/10">
-                        <div className="md:col-span-2">
-                            <div className="flex items-center gap-2.5 mb-3">
-                                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs">
-                                    BX
-                                </div>
-                                <span className="font-display text-xl font-extrabold text-gradient-unx">BAUETExchange</span>
+            {/* Desktop Footer Only (Hidden on Mobile so Mobile feels 100% like a Native App!) */}
+            <footer className="hidden md:block mt-16 bg-[#1A1A1A] text-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                    <div className="flex items-center justify-between gap-6 pb-6 border-b border-white/10">
+                        <div className="flex items-center gap-2.5">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs">
+                                BX
                             </div>
-                            <p className="text-sm text-white/75 max-w-md leading-relaxed">
-                                Sell, Shop, and Swap safely on campus. Exclusively built for verified students of Bangladesh Army University of Engineering &amp; Technology (BAUET), Qadirabad Cantonment, Natore.
-                            </p>
+                            <span className="font-display text-lg font-extrabold text-gradient-unx">BAUETExchange</span>
                         </div>
-
-                        <div>
-                            <h4 className="font-display text-sm font-bold text-[#FC7152] uppercase tracking-wider mb-3">Marketplace</h4>
-                            <ul className="space-y-2 text-sm text-white/70">
-                                <li><Link href="/marketplace" className="hover:text-white transition">Browse All Items</Link></li>
-                                <li><Link href="/marketplace?type=exchange" className="hover:text-white transition">Swap &amp; Exchange</Link></li>
-                                <li><Link href="/marketplace?type=giveaway" className="hover:text-white transition">Free Giveaways</Link></li>
-                                <li><Link href="/marketplace?type=wanted" className="hover:text-white transition">Wanted Posts</Link></li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 className="font-display text-sm font-bold text-[#FC7152] uppercase tracking-wider mb-3">Student Hub</h4>
-                            <ul className="space-y-2 text-sm text-white/70">
-                                <li><Link href="/products/create" className="hover:text-white transition">Post a Listing</Link></li>
-                                <li><Link href="/requests" className="hover:text-white transition">Buy &amp; Swap Requests</Link></li>
-                                <li><Link href="/transactions" className="hover:text-white transition">Campus Handoffs</Link></li>
-                                <li><Link href="/dashboard" className="hover:text-white transition">Student Dashboard</Link></li>
-                            </ul>
+                        <div className="flex items-center gap-6 text-xs font-semibold text-white/70">
+                            <Link href="/marketplace" className="hover:text-white">Marketplace</Link>
+                            <Link href="/requests" className="hover:text-white">Requests</Link>
+                            <Link href="/transactions" className="hover:text-white">Transactions</Link>
+                            <Link href="/dashboard" className="hover:text-white">Dashboard</Link>
                         </div>
                     </div>
-
-                    <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
-                        <span>© {new Date().getFullYear()} BAUETExchange — Verified Campus C2C Marketplace.</span>
-                        <span>Offline campus meetups only • Verified @bauet.ac.bd students</span>
+                    <div className="pt-5 flex items-center justify-between text-xs text-white/55">
+                        <span>© {new Date().getFullYear()} BAUETExchange — Verified Campus C2C App.</span>
+                        <span>BAUET, Qadirabad Cantonment, Natore</span>
                     </div>
                 </div>
             </footer>
 
-            {/* UniExchange-style Mobile Bottom Tab Bar (Safe Area Ready) */}
+            {/* Native Mobile App Bottom Navigation Bar with Elevated Center "+ Sell" FAB */}
             {user && (
-                <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
-                    <div className="grid grid-cols-5 gap-1 text-[10px] font-bold">
-                        <Link href="/marketplace" className={`flex flex-col items-center py-1 rounded-xl ${url.startsWith('/marketplace') ? 'text-[#6537EB] bg-[#6537EB]/8' : 'text-[#666666]'}`}>
+                <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/80 px-2 pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.08)]">
+                    <div className="grid grid-cols-5 items-end gap-1 text-[10px] font-bold">
+                        <Link
+                            href="/marketplace"
+                            className={`flex flex-col items-center py-1 rounded-xl transition active:scale-95 ${
+                                url.startsWith('/marketplace') ? 'text-[#6537EB]' : 'text-[#888888]'
+                            }`}
+                        >
                             <Home className="w-5 h-5 mb-0.5" />
-                            Home
+                            <span>Home</span>
+                            {url.startsWith('/marketplace') && <span className="mt-0.5 h-1 w-4 rounded-full bg-[#6537EB]" />}
                         </Link>
-                        <Link href="/products/create" className={`flex flex-col items-center py-1 rounded-xl ${url === '/products/create' ? 'text-[#FA5A39] bg-[#FA5A39]/10' : 'text-[#666666]'}`}>
-                            <Plus className="w-5 h-5 mb-0.5" />
-                            Sell
+
+                        <Link
+                            href="/requests"
+                            className={`flex flex-col items-center py-1 rounded-xl transition active:scale-95 ${
+                                url.startsWith('/requests') ? 'text-[#6537EB]' : 'text-[#888888]'
+                            }`}
+                        >
+                            <Repeat className="w-5 h-5 mb-0.5" />
+                            <span>Requests</span>
+                            {url.startsWith('/requests') && <span className="mt-0.5 h-1 w-4 rounded-full bg-[#6537EB]" />}
                         </Link>
-                        <Link href="/messages" className={`relative flex flex-col items-center py-1 rounded-xl ${url.startsWith('/messages') ? 'text-[#6537EB] bg-[#6537EB]/8' : 'text-[#666666]'}`}>
+
+                        {/* Elevated Center FAB Button */}
+                        <Link
+                            href="/products/create"
+                            className="flex flex-col items-center -mt-6 active:scale-95 transition"
+                        >
+                            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6537EB] via-[#B033DB] to-[#FA5A39] text-white shadow-[0_8px_22px_rgba(101,55,235,0.42)] ring-4 ring-white">
+                                <Plus className="w-6 h-6 stroke-[2.6]" />
+                            </span>
+                            <span className="mt-1 text-[10px] font-extrabold text-[#FA5A39]">Sell</span>
+                        </Link>
+
+                        <Link
+                            href="/messages"
+                            className={`relative flex flex-col items-center py-1 rounded-xl transition active:scale-95 ${
+                                url.startsWith('/messages') ? 'text-[#6537EB]' : 'text-[#888888]'
+                            }`}
+                        >
                             <MessageSquare className="w-5 h-5 mb-0.5" />
-                            {counts?.messages > 0 && <span className="absolute top-1 right-4 h-2 w-2 rounded-full bg-[#FA5A39]" />}
-                            Messages
+                            {counts?.messages > 0 && (
+                                <span className="absolute top-0.5 right-3.5 h-2 w-2 rounded-full bg-[#FA5A39] ring-2 ring-white" />
+                            )}
+                            <span>Inbox</span>
+                            {url.startsWith('/messages') && <span className="mt-0.5 h-1 w-4 rounded-full bg-[#6537EB]" />}
                         </Link>
-                        <Link href="/favorites" className={`flex flex-col items-center py-1 rounded-xl ${url.startsWith('/favorites') ? 'text-[#6537EB] bg-[#6537EB]/8' : 'text-[#666666]'}`}>
-                            <Heart className="w-5 h-5 mb-0.5" />
-                            Wishlist
-                        </Link>
-                        <Link href="/dashboard" className={`relative flex flex-col items-center py-1 rounded-xl ${url.startsWith('/dashboard') ? 'text-[#6537EB] bg-[#6537EB]/8' : 'text-[#666666]'}`}>
+
+                        <Link
+                            href="/dashboard"
+                            className={`flex flex-col items-center py-1 rounded-xl transition active:scale-95 ${
+                                url.startsWith('/dashboard') ? 'text-[#6537EB]' : 'text-[#888888]'
+                            }`}
+                        >
                             <User className="w-5 h-5 mb-0.5" />
-                            {counts?.notifications > 0 && <span className="absolute top-1 right-4 h-2 w-2 rounded-full bg-[#FA5A39]" />}
-                            Profile
+                            <span>Account</span>
+                            {url.startsWith('/dashboard') && <span className="mt-0.5 h-1 w-4 rounded-full bg-[#6537EB]" />}
                         </Link>
                     </div>
                 </nav>

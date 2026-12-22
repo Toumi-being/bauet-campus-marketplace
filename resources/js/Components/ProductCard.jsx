@@ -45,10 +45,10 @@ export default function ProductCard({ product, index = 0, showFavorite = true })
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.22, delay: Math.min(index * 0.03, 0.18) }}
-            className="card-unx group flex flex-col overflow-hidden"
+            transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.15) }}
+            className="card-unx group flex flex-col overflow-hidden active:scale-[0.98] transition-transform"
         >
             <Link href={`/products/${product.slug}`} className="flex flex-col flex-1">
                 {/* Clean Photo Thumbnail (UniExchange In-App Style) */}

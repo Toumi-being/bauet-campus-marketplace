@@ -326,8 +326,8 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
                 </div>
             </section>
 
-            {/* HOW IT WORKS (UniExchange #F8F9FA section + overlapping coral number badges) */}
-            <section id="how-it-works" className="relative z-10 bg-[#F8F9FA] py-20 border-y border-slate-100">
+            {/* HOW IT WORKS (Desktop Showcase — hidden on mobile so mobile stays crisp & app-like) */}
+            <section id="how-it-works" className="hidden md:block relative z-10 bg-[#F8F9FA] py-20 border-y border-slate-100">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-2xl mx-auto mb-14">
                         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#333333]">
@@ -361,8 +361,8 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
                 </div>
             </section>
 
-            {/* WHY CHOOSE (3-column feature cards with 4px top purple gradient bar) */}
-            <section id="features" className="relative z-10 py-20 bg-white">
+            {/* WHY CHOOSE (Desktop Showcase) */}
+            <section id="features" className="hidden md:block relative z-10 py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-2xl mx-auto mb-14">
                         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#333333]">
@@ -385,8 +385,8 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
                 </div>
             </section>
 
-            {/* WHAT CAN YOU EXCHANGE? (4-column Category Grid with purple gradient hover fill) */}
-            <section id="categories" className="relative z-10 bg-[#F8F9FA] py-20 border-y border-slate-100">
+            {/* WHAT CAN YOU EXCHANGE? (Desktop Showcase) */}
+            <section id="categories" className="hidden md:block relative z-10 bg-[#F8F9FA] py-20 border-y border-slate-100">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-2xl mx-auto mb-12">
                         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#333333]">
@@ -417,8 +417,8 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
                 </div>
             </section>
 
-            {/* TESTIMONIALS */}
-            <section id="reviews" className="relative z-10 py-20 bg-white">
+            {/* TESTIMONIALS (Desktop Showcase) */}
+            <section id="reviews" className="hidden md:block relative z-10 py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-2xl mx-auto mb-12">
                         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#333333]">
@@ -450,8 +450,8 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
                 </div>
             </section>
 
-            {/* CORAL CTA BANNER (UniExchange signature) */}
-            <section className="relative z-10 bg-gradient-unx-coral text-white py-20">
+            {/* CORAL CTA BANNER (Desktop Showcase) */}
+            <section className="hidden md:block relative z-10 bg-gradient-unx-coral text-white py-20">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
                     <h2 className="font-display text-3xl sm:text-4xl font-extrabold">
                         Ready to Start Exchanging on Campus?
@@ -471,8 +471,8 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
                 </div>
             </section>
 
-            {/* DARK CHARCOAL FOOTER (#1A1A1A) */}
-            <footer className="relative z-10 bg-[#1A1A1A] text-white py-12">
+            {/* DARK CHARCOAL FOOTER (Desktop Only) */}
+            <footer className="hidden md:block relative z-10 bg-[#1A1A1A] text-white py-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
                         <div className="flex items-center gap-2.5">

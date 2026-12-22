@@ -15,8 +15,12 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
-// Root renders the UniExchange-style BAUET Campus Marketplace Landing Page
+// Root opens directly into the App Marketplace when signed in, or shows the App Onboarding / Landing screen for guests
 Route::get('/', function () {
+    if (auth()->check()) {
+        return redirect()->route('marketplace.index');
+    }
+
     return \Inertia\Inertia::render('Landing', [
         'stats' => [
             'departments' => 8,
