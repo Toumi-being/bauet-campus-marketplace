@@ -67,31 +67,31 @@ export default function Index({ products, categories = [], filters = {}, typeCou
         <AppLayout searchInitial={filters.q || ''}>
             <Head title="BAUET Campus Marketplace" />
 
-            {/* UniExchange-style Airy Hero Header */}
+            {/* UniExchange-style Airy Hero Header (Compact on Mobile) */}
             <section className="bg-[#F8F9FA] border-b border-slate-200/70">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
                     <div>
-                        <div className="inline-flex items-center gap-2 rounded-full bg-[#6537EB]/10 px-3.5 py-1 text-xs font-bold text-[#6537EB] mb-3">
-                            Verified BAUET Campus Community • Qadirabad Cantonment
+                        <div className="inline-flex items-center gap-2 rounded-full bg-[#6537EB]/10 px-3 py-1 text-[11px] sm:text-xs font-bold text-[#6537EB] mb-2">
+                            Verified BAUET Campus • Qadirabad Cantonment
                         </div>
-                        <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#333333]">
+                        <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#333333]">
                             Campus <span className="text-gradient-unx">Marketplace</span>
                         </h1>
-                        <p className="mt-1.5 text-sm sm:text-base text-[#666666] max-w-2xl">
-                            <span className="font-semibold text-[#FA5A39]">Sell, Shop, and Swap on Campus.</span> Browse textbooks, gadgets, lab gear, free giveaways, and wanted items from fellow BAUET students.
+                        <p className="mt-1 text-xs sm:text-base text-[#666666] max-w-2xl">
+                            <span className="font-semibold text-[#FA5A39]">Sell, Shop, and Swap on Campus.</span> Textbooks, gadgets, lab gear, free giveaways &amp; wanted items.
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 shrink-0">
                         <Link
                             href="/products/create"
-                            className="btn-unx-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-bold"
+                            className="btn-unx-primary inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold"
                         >
-                            <Plus className="w-4 h-4" /> Post a Listing
+                            <Plus className="w-4 h-4" /> Post Item
                         </Link>
                         <Link
                             href="/requests"
-                            className="btn-unx-secondary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold"
+                            className="btn-unx-secondary inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold"
                         >
                             <Repeat className="w-4 h-4" /> My Requests
                         </Link>
@@ -99,11 +99,11 @@ export default function Index({ products, categories = [], filters = {}, typeCou
                 </div>
             </section>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
-                {/* UniExchange Category Tiles Row */}
-                <div className="mb-6">
-                    <div className="flex items-center justify-between mb-3">
-                        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#666666]">
+            <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7">
+                {/* UniExchange Category Tiles (Horizontal Swipe on Mobile, 8-Col Grid on Desktop) */}
+                <div className="mb-5 sm:mb-6">
+                    <div className="flex items-center justify-between mb-2.5">
+                        <h2 className="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-[#666666]">
                             Browse by Category
                         </h2>
                         {filters.category && (
@@ -112,11 +112,11 @@ export default function Index({ products, categories = [], filters = {}, typeCou
                                 onClick={() => applyFilter({ category: '' })}
                                 className="text-xs font-bold text-[#6537EB] hover:underline"
                             >
-                                Show All Categories
+                                Show All
                             </button>
                         )}
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+                    <div className="flex sm:grid sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1">
                         {categories.map((cat) => {
                             const IconComp = ICON_MAP[cat.icon] || Package;
                             const active = filters.category === cat.slug;
@@ -125,10 +125,10 @@ export default function Index({ products, categories = [], filters = {}, typeCou
                                     key={cat.id}
                                     type="button"
                                     onClick={() => applyFilter({ category: active ? '' : cat.slug })}
-                                    className={`cat-tile-unx group flex flex-col items-center justify-center text-center px-3 py-4 ${active ? 'active' : ''}`}
+                                    className={`cat-tile-unx group flex flex-col items-center justify-center text-center px-3 py-3 sm:py-4 min-w-[96px] sm:min-w-0 shrink-0 ${active ? 'active' : ''}`}
                                 >
-                                    <IconComp className={`w-6 h-6 mb-2 transition ${active ? 'text-white' : 'text-[#6537EB] group-hover:text-white'}`} />
-                                    <span className={`text-xs font-bold leading-tight line-clamp-2 ${active ? 'text-white' : 'text-[#333333] group-hover:text-white'}`}>
+                                    <IconComp className={`w-5 h-5 sm:w-6 sm:h-6 mb-1.5 sm:mb-2 transition ${active ? 'text-white' : 'text-[#6537EB] group-hover:text-white'}`} />
+                                    <span className={`text-[11px] sm:text-xs font-bold leading-tight line-clamp-2 ${active ? 'text-white' : 'text-[#333333] group-hover:text-white'}`}>
                                         {cat.name}
                                     </span>
                                 </button>
@@ -273,7 +273,7 @@ export default function Index({ products, categories = [], filters = {}, typeCou
                     </div>
                 ) : (
                     <>
-                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                             {products.data.map((product, index) => (
                                 <ProductCard key={product.id} product={product} index={index} />
                             ))}

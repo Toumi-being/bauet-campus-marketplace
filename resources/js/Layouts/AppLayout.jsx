@@ -39,7 +39,7 @@ export default function AppLayout({ children, searchInitial = '' }) {
     };
 
     return (
-        <div className="min-h-screen flex flex-col bg-white text-[#333333] pb-20 md:pb-0 relative overflow-x-hidden">
+        <div className="min-h-screen flex flex-col bg-white text-[#333333] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0 relative overflow-x-hidden">
             <FlashToast />
             <InstallAppBanner />
 
@@ -52,15 +52,15 @@ export default function AppLayout({ children, searchInitial = '' }) {
 
             {/* Frosted Glass Sticky Navbar */}
             <header className="sticky top-0 z-40 glass-nav-unx">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex h-[70px] items-center justify-between gap-4">
+                <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+                    <div className="flex h-16 sm:h-[70px] items-center justify-between gap-2.5 sm:gap-4">
                         {/* UniExchange-style Brand */}
-                        <Link href="/marketplace" className="flex items-center gap-2.5 shrink-0">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs tracking-tight shadow-md shadow-[#6537EB]/25">
+                        <Link href="/marketplace" className="flex items-center gap-2 shrink-0">
+                            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs tracking-tight shadow-md shadow-[#6537EB]/25">
                                 BX
                             </div>
                             <div className="leading-none">
-                                <span className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-gradient-unx">
+                                <span className="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-gradient-unx">
                                     BAUETExchange
                                 </span>
                             </div>
@@ -208,18 +208,48 @@ export default function AppLayout({ children, searchInitial = '' }) {
                             </div>
                         )}
 
-                        {/* Mobile Menu Button */}
+                        {/* Mobile Quick Actions + Menu Button */}
                         {user && (
-                            <button
-                                type="button"
-                                onClick={() => setMenuOpen((v) => !v)}
-                                className="md:hidden p-2 rounded-full text-[#333333] hover:bg-[#F8F9FA]"
-                                aria-label="Toggle menu"
-                            >
-                                {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                            </button>
+                            <div className="flex md:hidden items-center gap-1.5">
+                                <Link
+                                    href="/notifications"
+                                    aria-label="Notifications"
+                                    className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#6537EB]/8 text-[#6537EB]"
+                                >
+                                    <Bell className="w-4 h-4" />
+                                    {counts?.notifications > 0 && (
+                                        <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FA5A39] px-1 text-[10px] font-bold text-white">
+                                            {counts.notifications > 9 ? '9+' : counts.notifications}
+                                        </span>
+                                    )}
+                                </Link>
+                                <button
+                                    type="button"
+                                    onClick={() => setMenuOpen((v) => !v)}
+                                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8F9FA] text-[#333333]"
+                                    aria-label="Toggle menu"
+                                >
+                                    {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                                </button>
+                            </div>
                         )}
                     </div>
+
+                    {/* Dedicated Mobile Search Row */}
+                    {user && (
+                        <form onSubmit={handleSearch} className="sm:hidden pb-2.5">
+                            <div className="relative">
+                                <Search className="w-4 h-4 text-[#6537EB] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
+                                    type="text"
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                    placeholder="Search books, calculators, bikes..."
+                                    className="w-full rounded-full border border-slate-200 bg-[#F8F9FA] pl-10 pr-4 py-2 text-xs text-[#333333] placeholder:text-[#888888] focus:bg-white focus:border-[#6537EB] focus:outline-none"
+                                />
+                            </div>
+                        </form>
+                    )}
                 </div>
 
                 {/* Mobile Drawer */}
@@ -296,30 +326,30 @@ export default function AppLayout({ children, searchInitial = '' }) {
                 </div>
             </footer>
 
-            {/* UniExchange-style Mobile Bottom Tab Bar */}
+            {/* UniExchange-style Mobile Bottom Tab Bar (Safe Area Ready) */}
             {user && (
-                <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5">
-                    <div className="grid grid-cols-5 gap-1 text-[11px] font-semibold">
-                        <Link href="/marketplace" className={`flex flex-col items-center py-1 ${url.startsWith('/marketplace') ? 'text-[#6537EB]' : 'text-[#666666]'}`}>
+                <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+                    <div className="grid grid-cols-5 gap-1 text-[10px] font-bold">
+                        <Link href="/marketplace" className={`flex flex-col items-center py-1 rounded-xl ${url.startsWith('/marketplace') ? 'text-[#6537EB] bg-[#6537EB]/8' : 'text-[#666666]'}`}>
                             <Home className="w-5 h-5 mb-0.5" />
                             Home
                         </Link>
-                        <Link href="/products/create" className={`flex flex-col items-center py-1 ${url === '/products/create' ? 'text-[#FA5A39]' : 'text-[#666666]'}`}>
+                        <Link href="/products/create" className={`flex flex-col items-center py-1 rounded-xl ${url === '/products/create' ? 'text-[#FA5A39] bg-[#FA5A39]/10' : 'text-[#666666]'}`}>
                             <Plus className="w-5 h-5 mb-0.5" />
                             Sell
                         </Link>
-                        <Link href="/messages" className={`relative flex flex-col items-center py-1 ${url.startsWith('/messages') ? 'text-[#6537EB]' : 'text-[#666666]'}`}>
+                        <Link href="/messages" className={`relative flex flex-col items-center py-1 rounded-xl ${url.startsWith('/messages') ? 'text-[#6537EB] bg-[#6537EB]/8' : 'text-[#666666]'}`}>
                             <MessageSquare className="w-5 h-5 mb-0.5" />
-                            {counts?.messages > 0 && <span className="absolute top-0.5 right-4 h-2 w-2 rounded-full bg-[#FA5A39]" />}
+                            {counts?.messages > 0 && <span className="absolute top-1 right-4 h-2 w-2 rounded-full bg-[#FA5A39]" />}
                             Messages
                         </Link>
-                        <Link href="/favorites" className={`flex flex-col items-center py-1 ${url.startsWith('/favorites') ? 'text-[#6537EB]' : 'text-[#666666]'}`}>
+                        <Link href="/favorites" className={`flex flex-col items-center py-1 rounded-xl ${url.startsWith('/favorites') ? 'text-[#6537EB] bg-[#6537EB]/8' : 'text-[#666666]'}`}>
                             <Heart className="w-5 h-5 mb-0.5" />
                             Wishlist
                         </Link>
-                        <Link href="/dashboard" className={`relative flex flex-col items-center py-1 ${url.startsWith('/dashboard') ? 'text-[#6537EB]' : 'text-[#666666]'}`}>
+                        <Link href="/dashboard" className={`relative flex flex-col items-center py-1 rounded-xl ${url.startsWith('/dashboard') ? 'text-[#6537EB] bg-[#6537EB]/8' : 'text-[#666666]'}`}>
                             <User className="w-5 h-5 mb-0.5" />
-                            {counts?.notifications > 0 && <span className="absolute top-0.5 right-4 h-2 w-2 rounded-full bg-[#FA5A39]" />}
+                            {counts?.notifications > 0 && <span className="absolute top-1 right-4 h-2 w-2 rounded-full bg-[#FA5A39]" />}
                             Profile
                         </Link>
                     </div>

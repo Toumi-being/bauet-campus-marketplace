@@ -131,12 +131,12 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
 
             {/* Frosted Glass Sticky Navbar */}
             <header className="sticky top-0 z-40 glass-nav-unx">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-                    <Link href="/" className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs shadow-md shadow-[#6537EB]/25">
+                <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+                    <Link href="/" className="flex items-center gap-2 shrink-0">
+                        <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs shadow-md shadow-[#6537EB]/25">
                             BX
                         </div>
-                        <span className="font-display text-2xl font-extrabold text-gradient-unx">
+                        <span className="font-display text-lg sm:text-2xl font-extrabold text-gradient-unx">
                             BAUETExchange
                         </span>
                     </Link>
@@ -170,84 +170,84 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
                 </div>
             </header>
 
-            {/* HERO SECTION (UniExchange 2-column with tilted 3D Phone Mockup) */}
-            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* HERO SECTION (UniExchange 2-column with mobile-first polish) */}
+            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-28">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
                     {/* Left Column */}
                     <motion.div
                         initial={{ opacity: 0, y: 14 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4 }}
-                        className="lg:col-span-6"
+                        className="lg:col-span-6 text-center lg:text-left"
                     >
-                        <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.15] text-[#333333]">
+                        <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.15] text-[#333333]">
                             The Ultimate{' '}
                             <span className="text-gradient-unx">BAUET Campus Marketplace</span>
                         </h1>
 
-                        <p className="mt-4 font-display text-xl sm:text-2xl font-semibold text-[#FA5A39]">
+                        <p className="mt-3 sm:mt-4 font-display text-lg sm:text-2xl font-semibold text-[#FA5A39]">
                             Sell, Shop, and Swap on Campus.
                         </p>
 
-                        <p className="mt-4 text-base sm:text-lg text-[#666666] leading-relaxed max-w-xl">
+                        <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-[#666666] leading-relaxed max-w-xl mx-auto lg:mx-0">
                             Built exclusively for Bangladesh Army University of Engineering &amp; Technology (BAUET) students. Buy textbooks, trade gadgets, share free giveaways, and meet safely inside Qadirabad Cantonment.
                         </p>
 
-                        <div className="mt-8 flex flex-wrap items-center gap-4">
+                        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4">
                             <Link
                                 href={user ? '/marketplace' : '/register'}
-                                className="btn-unx-primary inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base font-bold"
+                                className="btn-unx-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-bold"
                             >
                                 {user ? 'Browse Marketplace' : 'Join with @bauet.ac.bd'}
                                 <ArrowRight className="w-4 h-4" />
                             </Link>
                             <Link
                                 href={user ? '/products/create' : '/login'}
-                                className="btn-unx-secondary inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base font-bold"
+                                className="btn-unx-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-bold"
                             >
                                 {user ? 'Post an Item' : 'Student Sign In'}
                             </Link>
                         </div>
 
-                        {/* Inline App Stats (UniExchange signature) */}
-                        <div className="mt-10 flex flex-wrap items-center gap-8 sm:gap-12">
+                        {/* Inline App Stats (3-col mobile grid) */}
+                        <div className="mt-8 sm:mt-10 grid grid-cols-3 gap-3 sm:flex sm:items-center sm:gap-12 justify-center lg:justify-start">
                             <div>
-                                <div className="font-display text-3xl font-extrabold text-[#FA5A39]">
+                                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#FA5A39]">
                                     {stats.departments || 8}
                                 </div>
-                                <div className="text-xs sm:text-sm text-[#666666] font-medium">BAUET Departments</div>
+                                <div className="text-[11px] sm:text-sm text-[#666666] font-medium">Departments</div>
                             </div>
                             <div>
-                                <div className="font-display text-3xl font-extrabold text-[#FA5A39]">
+                                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#FA5A39]">
                                     {stats.activeListings ?? 0}+
                                 </div>
-                                <div className="text-xs sm:text-sm text-[#666666] font-medium">Live Campus Items</div>
+                                <div className="text-[11px] sm:text-sm text-[#666666] font-medium">Live Items</div>
                             </div>
                             <div>
-                                <div className="font-display text-3xl font-extrabold text-[#FA5A39]">
+                                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#FA5A39]">
                                     100%
                                 </div>
-                                <div className="text-xs sm:text-sm text-[#666666] font-medium">Verified Students</div>
+                                <div className="text-[11px] sm:text-sm text-[#666666] font-medium">Verified IDs</div>
                             </div>
                         </div>
                     </motion.div>
 
                     {/* Right Column: Tilted 3D Phone Mockup + Floating Badges */}
-                    <div className="lg:col-span-6 relative flex items-center justify-center">
+                    <div className="lg:col-span-6 relative flex items-center justify-center pt-2 lg:pt-0">
                         {/* Floating Badge Top-Right */}
-                        <div className="hidden sm:flex animate-float-slow absolute -top-2 right-2 lg:right-4 z-20 items-center gap-2.5 rounded-2xl bg-white px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-slate-100 text-xs font-bold text-[#333333]">
+                        <div className="hidden sm:flex animate-float-slow absolute -top-3 right-0 lg:right-2 z-20 items-center gap-2.5 rounded-2xl bg-white px-4 py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-slate-100 text-xs font-bold text-[#333333]">
                             <span className="text-lg">📚</span>
                             <span>Save up to 70% on textbooks</span>
                         </div>
 
                         {/* Floating Badge Bottom-Left */}
-                        <div className="hidden sm:flex absolute bottom-6 left-0 lg:left-4 z-20 items-center gap-2.5 rounded-2xl bg-white px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-slate-100 text-xs font-bold text-[#333333]">
+                        <div className="hidden sm:flex absolute -bottom-3 left-0 lg:left-2 z-20 items-center gap-2.5 rounded-2xl bg-white px-4 py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-slate-100 text-xs font-bold text-[#333333]">
                             <span className="text-lg">🏠</span>
                             <span>Find hall &amp; dorm essentials</span>
                         </div>
 
                         {/* 3D Phone Frame Previewing Live In-App Marketplace */}
-                        <div className="relative w-[290px] sm:w-[310px] rounded-[38px] bg-[#111111] p-3 shadow-[0_25px_60px_rgba(101,55,235,0.22)] transform lg:-rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <div className="relative w-[268px] sm:w-[305px] rounded-[36px] bg-[#111111] p-2.5 sm:p-3 shadow-[0_25px_60px_rgba(101,55,235,0.22)] transform lg:-rotate-2 hover:rotate-0 transition-transform duration-500">
                             <div className="mx-auto w-24 h-5 bg-[#111111] rounded-b-2xl absolute top-2.5 left-1/2 -translate-x-1/2 z-10" />
                             <div className="rounded-[28px] bg-white overflow-hidden pt-6 pb-3 px-3.5">
                                 {/* Mini App Header */}

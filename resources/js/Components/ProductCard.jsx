@@ -83,19 +83,19 @@ export default function ProductCard({ product, index = 0, showFavorite = true })
                 </div>
 
                 {/* UniExchange Metadata Block: Title + Coral Price + Condition/Category + Initials & Heart */}
-                <div className="flex flex-1 flex-col p-3.5">
-                    <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-1 flex-col p-2.5 sm:p-3.5">
+                    <div className="flex items-start justify-between gap-1.5 sm:gap-2">
                         <div className="min-w-0 flex-1">
-                            <h3 className="text-[15px] font-bold text-[#333333] truncate group-hover:text-[#6537EB] transition-colors">
+                            <h3 className="text-xs sm:text-[15px] font-bold text-[#333333] truncate group-hover:text-[#6537EB] transition-colors">
                                 {product.title}
                             </h3>
                             <div className="mt-0.5">
                                 {product.listing_type === 'giveaway' ? (
-                                    <span className="font-display text-base font-extrabold text-[#FA5A39]">FREE</span>
+                                    <span className="font-display text-sm sm:text-base font-extrabold text-[#FA5A39]">FREE</span>
                                 ) : product.listing_type === 'exchange' ? (
-                                    <span className="font-display text-sm font-extrabold text-[#6537EB]">Open to Swap</span>
+                                    <span className="font-display text-xs sm:text-sm font-extrabold text-[#6537EB]">Open to Swap</span>
                                 ) : (
-                                    <span className="font-display text-base font-extrabold text-[#FA5A39]">
+                                    <span className="font-display text-sm sm:text-base font-extrabold text-[#FA5A39]">
                                         ৳{Number(product.price || 0).toLocaleString()}
                                     </span>
                                 )}
@@ -105,18 +105,18 @@ export default function ProductCard({ product, index = 0, showFavorite = true })
                         {/* Circular Seller Initials Badge (UniExchange style) */}
                         <div
                             title={`${product.seller?.full_name || 'BAUET Student'} (${product.seller?.department || 'BAUET'})`}
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#6537EB]/12 text-[11px] font-extrabold text-[#6537EB]"
+                            className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-[#6537EB]/12 text-[10px] sm:text-[11px] font-extrabold text-[#6537EB]"
                         >
                             {initials}
                         </div>
                     </div>
 
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <div className="min-w-0 text-xs text-[#888888] truncate">
+                    <div className="mt-2 pt-1.5 sm:mt-2.5 sm:pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                        <div className="min-w-0 text-[10px] sm:text-xs text-[#888888] truncate">
                             <span className="font-medium text-[#666666]">
                                 {CONDITION_LABELS[product.item_condition] || product.item_condition}
                             </span>
-                            <span className="mx-1.5">•</span>
+                            <span className="mx-1">•</span>
                             <span>{product.category?.name || 'Campus'}</span>
                         </div>
 

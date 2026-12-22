@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
+import SplashIntro from '@/Components/SplashIntro';
 
 const appName = import.meta.env.VITE_APP_NAME || 'BAUET Campus Marketplace';
 
@@ -14,7 +15,12 @@ createInertiaApp({
         return page;
     },
     setup({ el, App, props }) {
-        createRoot(el).render(<App {...props} />);
+        createRoot(el).render(
+            <>
+                <SplashIntro />
+                <App {...props} />
+            </>
+        );
     },
     progress: {
         color: '#6537EB',
