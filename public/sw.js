@@ -2,8 +2,8 @@ const CACHE_NAME = 'bauetexchange-pwa-v1';
 const PRECACHE_URLS = [
     '/offline.html',
     '/manifest.webmanifest',
-    '/icons/icon-192.png',
-    '/icons/icon-512.png',
+    '/pwa-icons/icon-192.png',
+    '/pwa-icons/icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (event) => {
     }
 
     // Stale-while-revalidate for built Vite assets & PWA icons
-    if (url.pathname.startsWith('/build/assets/') || url.pathname.startsWith('/icons/')) {
+    if (url.pathname.startsWith('/build/assets/') || url.pathname.startsWith('/pwa-icons/')) {
         event.respondWith(
             caches.match(req).then((cached) => {
                 const fetched = fetch(req)
