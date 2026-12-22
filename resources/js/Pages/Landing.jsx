@@ -24,6 +24,7 @@ import {
     Heart,
 } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
+import InstallAppBanner from '@/Components/InstallAppBanner';
 
 const ICON_MAP = {
     BookOpen,
@@ -119,6 +120,7 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
         <div className="min-h-screen bg-white text-[#333333] relative overflow-x-hidden">
             <Head title="The Ultimate BAUET Campus Marketplace" />
             <FlashToast />
+            <InstallAppBanner />
 
             {/* Subtle UniExchange Floating Pastel Shapes */}
             <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">

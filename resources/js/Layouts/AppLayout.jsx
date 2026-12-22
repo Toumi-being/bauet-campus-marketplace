@@ -18,6 +18,7 @@ import {
     GraduationCap,
 } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
+import InstallAppBanner from '@/Components/InstallAppBanner';
 
 export default function AppLayout({ children, searchInitial = '' }) {
     const { auth, counts } = usePage().props;
@@ -40,6 +41,7 @@ export default function AppLayout({ children, searchInitial = '' }) {
     return (
         <div className="min-h-screen flex flex-col bg-white text-[#333333] pb-20 md:pb-0 relative overflow-x-hidden">
             <FlashToast />
+            <InstallAppBanner />
 
             {/* Subtle UniExchange Pastel Decorative Blobs */}
             <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">

@@ -1,11 +1,13 @@
 import { Link } from '@inertiajs/react';
 import { ShieldCheck, BookOpen, Home, Repeat, Sparkles } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
+import InstallAppBanner from '@/Components/InstallAppBanner';
 
 export default function GuestLayout({ children }) {
     return (
         <div className="min-h-screen bg-white text-[#333333] relative overflow-hidden flex flex-col">
             <FlashToast />
+            <InstallAppBanner />
 
             {/* Subtle Pastel Background Shapes (UniExchange style) */}
             <div className="pointer-events-none fixed inset-0 overflow-hidden">
