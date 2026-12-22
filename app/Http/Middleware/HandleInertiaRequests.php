@@ -36,10 +36,11 @@ class HandleInertiaRequests extends Middleware
             });
         }
 
-        $navCategories = Cache::remember('nav_categories_active', 3600, function () {
+        $navCategories = Cache::remember('nav_categories_active_v2', 3600, function () {
             return Category::where('is_active', true)
                 ->orderBy('name')
-                ->get(['id', 'name', 'slug', 'icon']);
+                ->get(['id', 'name', 'slug', 'icon'])
+                ->toArray();
         });
 
         return [

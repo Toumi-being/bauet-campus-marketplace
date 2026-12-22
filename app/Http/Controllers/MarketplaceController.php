@@ -20,19 +20,23 @@ class MarketplaceController extends Controller
             return redirect()->route('marketplace.index');
         }
 
-        $data = Cache::remember('landing_page_data', 60, function () {
+        $data = Cache::remember('landing_page_data_v2', 60, function () {
             return [
                 'stats' => [
                     'departments' => 8,
                     'activeListings' => Product::where('status', 'available')->count(),
                     'verifiedStudents' => User::where('role', 'student')->where('is_verified', true)->count(),
                 ],
-                'categories' => Category::where('is_active', true)->orderBy('name')->get(['id', 'name', 'slug', 'icon']),
+                'categories' => Category::where('is_active', true)
+                    ->orderBy('name')
+                    ->get(['id', 'name', 'slug', 'icon'])
+                    ->toArray(),
                 'previewProducts' => Product::with('images')
                     ->where('status', 'available')
                     ->latest()
                     ->limit(4)
-                    ->get(['id', 'title', 'slug', 'price', 'listing_type', 'item_condition']),
+                    ->get(['id', 'title', 'slug', 'price', 'listing_type', 'item_condition'])
+                    ->toArray(),
             ];
         });
 
