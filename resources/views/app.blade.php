@@ -23,6 +23,14 @@
     />
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+    <script>
+        window.__bxDeferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            window.__bxDeferredPrompt = e;
+            window.dispatchEvent(new CustomEvent('bx:install-ready'));
+        });
+    </script>
     @inertiaHead
 </head>
 <body class="bg-white text-[#333333] antialiased selection:bg-[#6537EB]/15 selection:text-[#6537EB]">

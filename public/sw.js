@@ -1,10 +1,10 @@
-const CACHE_NAME = 'bauetexchange-pwa-v3';
+const CACHE_NAME = 'bauetexchange-pwa-v4';
 const PRECACHE_URLS = [
     '/offline.html',
     '/manifest.webmanifest',
     '/pwa-icons/logo.svg',
-    '/pwa-icons/icon-192.png?v=3',
-    '/pwa-icons/icon-512.png?v=3',
+    '/pwa-icons/icon-192.png',
+    '/pwa-icons/icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {

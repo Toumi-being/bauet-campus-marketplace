@@ -7,18 +7,19 @@ const LEGACY_DISMISS_KEY = 'bauet_pwa_dismissed_until';
 
 export default function InstallAppBanner() {
     const [deferredPrompt, setDeferredPrompt] = useState(null);
-    const [platformMode, setPlatformMode] = useState('native'); // 'native' | 'ios' | 'browser'
+    const [isIosSafari, setIsIosSafari] = useState(false);
+    const [showManualHint, setShowManualHint] = useState(false);
     const [visible, setVisible] = useState(false);
     const [dismissedThisVisit, setDismissedThisVisit] = useState(false);
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
 
-        // Clear any legacy 7-day dismissal lock so the banner shows again on every fresh visit
+        // Clear any legacy 7-day dismissal lock so banner returns on every new visit
         try {
             localStorage.removeItem(LEGACY_DISMISS_KEY);
         } catch {
-            // ignore storage errors
+            // ignore
         }
 
         // Already running as installed standalone app -> do not show banner
@@ -28,30 +29,47 @@ export default function InstallAppBanner() {
         if (isStandalone) return;
 
         const ua = window.navigator.userAgent.toLowerCase();
-        const isIos = /iphone|ipad|ipod/.test(ua);
-        const isSafari = /safari/.test(ua) && !/crios|fxios|edgios/.test(ua);
+        const ios = /iphone|ipad|ipod/.test(ua);
+        const safari = /safari/.test(ua) && !/crios|fxios|edgios/.test(ua);
+        setIsIosSafari(ios && safari);
 
-        let promptReceived = false;
+        // Pick up early beforeinstallprompt captured in <head> before React mounted!
+        const syncGlobalPrompt = () => {
+            if (window.__bxDeferredPrompt) {
+                setDeferredPrompt(window.__bxDeferredPrompt);
+                setShowManualHint(false);
+                setVisible(true);
+                return true;
+            }
+            return false;
+        };
+
+        const alreadyCaptured = syncGlobalPrompt();
 
         const handleBeforeInstall = (e) => {
             e.preventDefault();
-            promptReceived = true;
+            window.__bxDeferredPrompt = e;
             setDeferredPrompt(e);
-            setPlatformMode('native');
+            setShowManualHint(false);
             setVisible(true);
         };
 
-        window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+        const handleReady = () => {
+            syncGlobalPrompt();
+        };
 
-        // If native beforeinstallprompt hasn't fired (e.g. iOS Safari or browser cooldown), still show the install banner on fresh visits
+        window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+        window.addEventListener('bx:install-ready', handleReady);
+
+        // On iOS Safari or if browser hasn't emitted beforeinstallprompt yet, show banner so user can still install
         const fallbackTimer = setTimeout(() => {
-            if (!promptReceived) {
-                setPlatformMode(isIos && isSafari ? 'ios' : 'browser');
+            if (!syncGlobalPrompt()) {
                 setVisible(true);
             }
-        }, 1400);
+        }, alreadyCaptured ? 100 : 1200);
 
         const handleInstalled = () => {
+            window.__bxDeferredPrompt = null;
             setVisible(false);
             setDeferredPrompt(null);
         };
@@ -60,24 +78,35 @@ export default function InstallAppBanner() {
         return () => {
             clearTimeout(fallbackTimer);
             window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+            window.removeEventListener('bx:install-ready', handleReady);
             window.removeEventListener('appinstalled', handleInstalled);
         };
     }, []);
 
     const dismiss = () => {
-        // Dismiss only for the current page session — next time the user enters the site, it will show again
+        // Dismiss only for this visit — re-entering the site will show it again
         setDismissedThisVisit(true);
         setVisible(false);
     };
 
     const installNow = async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if (choice?.outcome === 'accepted') {
-            setVisible(false);
+        const promptEvent = deferredPrompt || window.__bxDeferredPrompt;
+        if (promptEvent) {
+            try {
+                await promptEvent.prompt();
+                const choice = await promptEvent.userChoice;
+                if (choice?.outcome === 'accepted') {
+                    setVisible(false);
+                }
+            } catch {
+                setShowManualHint(true);
+            }
+            window.__bxDeferredPrompt = null;
+            setDeferredPrompt(null);
+            return;
         }
-        setDeferredPrompt(null);
+        // Fallback if browser didn't provide native prompt (e.g. iOS Safari or Chrome cooldown)
+        setShowManualHint(true);
     };
 
     return (
@@ -99,10 +128,14 @@ export default function InstallAppBanner() {
                                 <span>Install BAUETExchange App</span>
                             </div>
 
-                            {platformMode === 'native' && deferredPrompt ? (
+                            {isIosSafari ? (
+                                <p className="mt-1 text-xs text-[#666666] leading-snug">
+                                    Tap <Share className="inline w-3.5 h-3.5 text-[#6537EB] mx-0.5" /> <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong> to install on your iPhone.
+                                </p>
+                            ) : (
                                 <>
                                     <p className="mt-0.5 text-xs text-[#666666] leading-snug">
-                                        Add to your Home Screen for 1-tap full-screen campus trading!
+                                        Add to your phone Home Screen for 1-tap full-screen campus trading!
                                     </p>
                                     <button
                                         type="button"
@@ -111,15 +144,12 @@ export default function InstallAppBanner() {
                                     >
                                         <Download className="w-3.5 h-3.5" /> Install Web App
                                     </button>
+                                    {showManualHint && (
+                                        <p className="mt-2 rounded-xl bg-[#6537EB]/8 px-2.5 py-2 text-[11px] font-medium text-[#333333] leading-snug">
+                                            Tap browser menu <MoreVertical className="inline w-3.5 h-3.5 text-[#6537EB]" /> → <strong>Install App</strong> / <strong>Add to Home Screen</strong>.
+                                        </p>
+                                    )}
                                 </>
-                            ) : platformMode === 'ios' ? (
-                                <p className="mt-1 text-xs text-[#666666] leading-snug">
-                                    Tap <Share className="inline w-3.5 h-3.5 text-[#6537EB] mx-0.5" /> <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong> for the full-screen app experience.
-                                </p>
-                            ) : (
-                                <p className="mt-1 text-xs text-[#666666] leading-snug">
-                                    Open browser menu <MoreVertical className="inline w-3.5 h-3.5 text-[#6537EB]" /> or address bar install icon and tap <strong>Install App / Add to Home Screen</strong>.
-                                </p>
                             )}
                         </div>
 
