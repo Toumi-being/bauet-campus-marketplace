@@ -248,9 +248,12 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
                             <div className="rounded-[28px] bg-white overflow-hidden pt-6 pb-3 px-3.5">
                                 {/* Mini App Header */}
                                 <div className="flex items-center justify-between mb-3">
-                                    <div>
-                                        <div className="font-display text-xs font-extrabold text-gradient-unx">BAUETExchange</div>
-                                        <div className="font-display text-sm font-extrabold text-[#333333]">Marketplace</div>
+                                    <div className="flex items-center gap-1.5">
+                                        <BrandLogo variant="icon" size="xs" animateLoop={false} />
+                                        <div>
+                                            <div className="font-display text-[11px] font-extrabold text-gradient-unx leading-tight">BAUETExchange</div>
+                                            <div className="font-display text-xs font-extrabold text-[#333333] leading-tight">Marketplace</div>
+                                        </div>
                                     </div>
                                     <span className="rounded-full border border-[#FC7152] px-2.5 py-0.5 text-[10px] font-bold text-[#D34478]">
                                         ⇄ Swap

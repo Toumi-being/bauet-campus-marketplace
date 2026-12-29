@@ -9,10 +9,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="BAUETExchange" />
-    <link rel="manifest" href="/manifest.webmanifest?v=3" />
-    <link rel="icon" type="image/svg+xml" href="/pwa-icons/logo.svg?v=3" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/pwa-icons/apple-touch-icon.png?v=3" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-icons/icon-192.png?v=3" />
+    <link rel="manifest" href="/manifest.webmanifest?v=4" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/pwa-icons/logo.svg?v=4" />
+    <link rel="icon" type="image/svg+xml" href="/pwa-icons/logo.svg?v=4" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/pwa-icons/apple-touch-icon.png?v=4" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-icons/icon-192.png?v=4" />
     <title inertia>{{ config('app.name', 'BAUET Exchange — Campus Marketplace') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
