@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import BrandLogo from '@/Components/BrandLogo';
 
-const SPLASH_KEY = 'bauet_splash_shown_v3';
+const SPLASH_KEY = 'bauet_splash_shown_v4';
 
 export default function SplashIntro() {
     const [show, setShow] = useState(false);
