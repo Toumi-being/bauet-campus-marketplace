@@ -12,6 +12,7 @@ import {
     Megaphone,
 } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
+import BrandLogo from '@/Components/BrandLogo';
 
 const NAV_ITEMS = [
     { href: '/admin', label: 'Overview', Icon: LayoutDashboard },
@@ -34,9 +35,7 @@ export default function AdminLayout({ children, title = 'Admin Console' }) {
             {/* UniExchange Dark Charcoal Sidebar (#1A1A1A) */}
             <aside className="lg:w-64 bg-[#1A1A1A] text-white/80 flex flex-col shrink-0">
                 <div className="h-[70px] px-5 flex items-center gap-3 border-b border-white/10">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white">
-                        <Shield className="w-5 h-5" />
-                    </div>
+                    <BrandLogo variant="icon" size="sm" darkSurface />
                     <div className="leading-tight">
                         <div className="font-display text-sm font-extrabold text-gradient-unx">BAUET Admin</div>
                         <div className="text-[11px] text-white/50">Campus Moderation</div>

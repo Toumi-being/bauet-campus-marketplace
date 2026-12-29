@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Smartphone, Share, X } from 'lucide-react';
+import BrandLogo from '@/Components/BrandLogo';
 
 const DISMISS_KEY = 'bauet_pwa_dismissed_until';
 
@@ -77,9 +78,7 @@ export default function InstallAppBanner() {
                     className="fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 md:max-w-sm"
                 >
                     <div className="rounded-2xl bg-white border border-slate-200/90 shadow-[0_15px_45px_rgba(101,55,235,0.2)] p-4 flex items-start gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-sm shadow-md">
-                            BX
-                        </div>
+                        <BrandLogo variant="icon" size="md" className="shrink-0" />
 
                         <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5 text-sm font-extrabold text-[#333333]">

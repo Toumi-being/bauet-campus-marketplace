@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
 import InstallAppBanner from '@/Components/InstallAppBanner';
+import BrandLogo from '@/Components/BrandLogo';
 
 const ICON_MAP = {
     BookOpen,
@@ -132,13 +133,8 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
             {/* Frosted Glass Sticky Navbar */}
             <header className="sticky top-0 z-40 glass-nav-unx">
                 <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-2">
-                    <Link href="/" className="flex items-center gap-2 shrink-0">
-                        <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs shadow-md shadow-[#6537EB]/25">
-                            BX
-                        </div>
-                        <span className="font-display text-lg sm:text-2xl font-extrabold text-gradient-unx">
-                            BAUETExchange
-                        </span>
+                    <Link href="/" className="shrink-0">
+                        <BrandLogo variant="full" size="md" />
                     </Link>
 
                     <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#333333]">
@@ -475,12 +471,7 @@ export default function Landing({ stats = {}, categories = [], previewProducts =
             <footer className="hidden md:block relative z-10 bg-[#1A1A1A] text-white py-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
-                        <div className="flex items-center gap-2.5">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs">
-                                BX
-                            </div>
-                            <span className="font-display text-xl font-extrabold text-gradient-unx">BAUETExchange</span>
-                        </div>
+                        <BrandLogo variant="full" size="md" darkSurface />
                         <div className="flex flex-wrap items-center gap-6 text-sm text-white/70">
                             <Link href="/login" className="hover:text-white transition">Sign In</Link>
                             <Link href="/register" className="hover:text-white transition">Register</Link>

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
 import InstallAppBanner from '@/Components/InstallAppBanner';
+import BrandLogo from '@/Components/BrandLogo';
 import { useAppPreferences } from '@/lib/preferences';
 
 export default function AppLayout({ children, searchInitial = '' }) {
@@ -118,18 +119,8 @@ export default function AppLayout({ children, searchInitial = '' }) {
                 <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
                     <div className="flex h-14 sm:h-[68px] items-center justify-between gap-2.5 sm:gap-4">
                         {/* App Brand */}
-                        <Link href="/marketplace" className="flex items-center gap-2 shrink-0">
-                            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#6537EB] via-[#B033DB] to-[#FA5A39] text-white font-display font-black text-xs tracking-tight shadow-md shadow-[#6537EB]/25">
-                                BX
-                            </div>
-                            <div className="leading-tight">
-                                <span className="font-display text-[17px] sm:text-xl font-extrabold tracking-tight text-gradient-unx block">
-                                    BAUETExchange
-                                </span>
-                                <span className="md:hidden text-[10px] font-bold text-[#888888] block -mt-0.5">
-                                    Campus App
-                                </span>
-                            </div>
+                        <Link href="/marketplace" className="shrink-0">
+                            <BrandLogo variant="full" size="md" showSubtitle subtitle="Campus App" darkSurface={dark} />
                         </Link>
 
                         {/* Desktop Search Bar with Live Autocomplete (Available to Guests & Students!) */}
@@ -442,12 +433,7 @@ export default function AppLayout({ children, searchInitial = '' }) {
             <footer className="hidden md:block mt-16 bg-[#1A1A1A] text-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                     <div className="flex items-center justify-between gap-6 pb-6 border-b border-white/10">
-                        <div className="flex items-center gap-2.5">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-unx-purple text-white font-display font-extrabold text-xs">
-                                BX
-                            </div>
-                            <span className="font-display text-lg font-extrabold text-gradient-unx">BAUETExchange</span>
-                        </div>
+                        <BrandLogo variant="full" size="sm" darkSurface />
                         <div className="flex items-center gap-5 text-xs font-semibold text-white/75 flex-wrap">
                             <Link href="/marketplace" className="hover:text-white">{t('marketplace')}</Link>
                             <Link href="/cart" className="hover:text-white">{t('cart')}</Link>

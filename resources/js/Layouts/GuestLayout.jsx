@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { ShieldCheck, BookOpen, Home, Repeat, Sparkles } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
 import InstallAppBanner from '@/Components/InstallAppBanner';
+import BrandLogo from '@/Components/BrandLogo';
 
 export default function GuestLayout({ children }) {
     return (
@@ -18,11 +19,8 @@ export default function GuestLayout({ children }) {
             {/* Desktop Top Bar (Mobile uses centered App Branding directly above Auth Card!) */}
             <header className="hidden lg:block relative z-10 glass-nav-unx">
                 <div className="max-w-7xl mx-auto px-8 h-[70px] flex items-center justify-between">
-                    <Link href="/" className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#6537EB] via-[#B033DB] to-[#FA5A39] text-white font-display font-black text-xs shadow-md">
-                            BX
-                        </div>
-                        <span className="font-display text-2xl font-extrabold text-gradient-unx">BAUETExchange</span>
+                    <Link href="/">
+                        <BrandLogo variant="full" size="md" />
                     </Link>
                     <div className="flex items-center gap-3">
                         <Link href="/login" className="text-sm font-semibold text-[#333333] hover:text-[#6537EB]">Sign In</Link>
@@ -35,11 +33,7 @@ export default function GuestLayout({ children }) {
                 {/* Mobile Native App Welcome Header */}
                 <div className="lg:hidden text-center pt-2">
                     <Link href="/" className="inline-flex flex-col items-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6537EB] via-[#B033DB] to-[#FA5A39] text-white font-display font-black text-2xl shadow-[0_12px_30px_rgba(101,55,235,0.3)] mb-3">
-                            BX
-                        </div>
-                        <div className="font-display text-2xl font-extrabold text-gradient-unx">BAUETExchange</div>
-                        <div className="text-xs font-semibold text-[#FA5A39] mt-0.5">Sell, Shop &amp; Swap on Campus</div>
+                        <BrandLogo variant="stacked" size="lg" showSubtitle subtitle="Sell, Shop & Swap on Campus" />
                     </Link>
                 </div>
 
