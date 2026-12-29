@@ -1,17 +1,25 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Smartphone, Share, X } from 'lucide-react';
+import { Download, Smartphone, Share, X, MoreVertical } from 'lucide-react';
 import BrandLogo from '@/Components/BrandLogo';
 
-const DISMISS_KEY = 'bauet_pwa_dismissed_until';
+const LEGACY_DISMISS_KEY = 'bauet_pwa_dismissed_until';
 
 export default function InstallAppBanner() {
     const [deferredPrompt, setDeferredPrompt] = useState(null);
-    const [showIosGuide, setShowIosGuide] = useState(false);
+    const [platformMode, setPlatformMode] = useState('native'); // 'native' | 'ios' | 'browser'
     const [visible, setVisible] = useState(false);
+    const [dismissedThisVisit, setDismissedThisVisit] = useState(false);
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
+
+        // Clear any legacy 7-day dismissal lock so the banner shows again on every fresh visit
+        try {
+            localStorage.removeItem(LEGACY_DISMISS_KEY);
+        } catch {
+            // ignore storage errors
+        }
 
         // Already running as installed standalone app -> do not show banner
         const isStandalone =
@@ -19,26 +27,29 @@ export default function InstallAppBanner() {
             window.navigator.standalone === true;
         if (isStandalone) return;
 
-        // Respect recent dismissal (7 days)
-        const dismissedUntil = Number(localStorage.getItem(DISMISS_KEY) || 0);
-        if (dismissedUntil > Date.now()) return;
+        const ua = window.navigator.userAgent.toLowerCase();
+        const isIos = /iphone|ipad|ipod/.test(ua);
+        const isSafari = /safari/.test(ua) && !/crios|fxios|edgios/.test(ua);
+
+        let promptReceived = false;
 
         const handleBeforeInstall = (e) => {
             e.preventDefault();
+            promptReceived = true;
             setDeferredPrompt(e);
+            setPlatformMode('native');
             setVisible(true);
         };
 
         window.addEventListener('beforeinstallprompt', handleBeforeInstall);
 
-        // Detect iPhone / iPad Safari (no beforeinstallprompt on iOS)
-        const ua = window.navigator.userAgent.toLowerCase();
-        const isIos = /iphone|ipad|ipod/.test(ua);
-        const isSafari = /safari/.test(ua) && !/crios|fxios|edgios/.test(ua);
-        if (isIos && isSafari) {
-            setShowIosGuide(true);
-            setVisible(true);
-        }
+        // If native beforeinstallprompt hasn't fired (e.g. iOS Safari or browser cooldown), still show the install banner on fresh visits
+        const fallbackTimer = setTimeout(() => {
+            if (!promptReceived) {
+                setPlatformMode(isIos && isSafari ? 'ios' : 'browser');
+                setVisible(true);
+            }
+        }, 1400);
 
         const handleInstalled = () => {
             setVisible(false);
@@ -47,14 +58,16 @@ export default function InstallAppBanner() {
         window.addEventListener('appinstalled', handleInstalled);
 
         return () => {
+            clearTimeout(fallbackTimer);
             window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
             window.removeEventListener('appinstalled', handleInstalled);
         };
     }, []);
 
     const dismiss = () => {
+        // Dismiss only for the current page session — next time the user enters the site, it will show again
+        setDismissedThisVisit(true);
         setVisible(false);
-        localStorage.setItem(DISMISS_KEY, String(Date.now() + 7 * 24 * 60 * 60 * 1000));
     };
 
     const installNow = async () => {
@@ -69,7 +82,7 @@ export default function InstallAppBanner() {
 
     return (
         <AnimatePresence>
-            {visible && (
+            {visible && !dismissedThisVisit && (
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -86,14 +99,10 @@ export default function InstallAppBanner() {
                                 <span>Install BAUETExchange App</span>
                             </div>
 
-                            {showIosGuide ? (
-                                <p className="mt-1 text-xs text-[#666666] leading-snug">
-                                    Tap <Share className="inline w-3.5 h-3.5 text-[#6537EB] mx-0.5" /> <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong> for the full-screen app experience.
-                                </p>
-                            ) : (
+                            {platformMode === 'native' && deferredPrompt ? (
                                 <>
                                     <p className="mt-0.5 text-xs text-[#666666] leading-snug">
-                                        Add to your phone Home Screen for 1-tap full-screen campus trading!
+                                        Add to your Home Screen for 1-tap full-screen campus trading!
                                     </p>
                                     <button
                                         type="button"
@@ -103,6 +112,14 @@ export default function InstallAppBanner() {
                                         <Download className="w-3.5 h-3.5" /> Install Web App
                                     </button>
                                 </>
+                            ) : platformMode === 'ios' ? (
+                                <p className="mt-1 text-xs text-[#666666] leading-snug">
+                                    Tap <Share className="inline w-3.5 h-3.5 text-[#6537EB] mx-0.5" /> <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong> for the full-screen app experience.
+                                </p>
+                            ) : (
+                                <p className="mt-1 text-xs text-[#666666] leading-snug">
+                                    Open browser menu <MoreVertical className="inline w-3.5 h-3.5 text-[#6537EB]" /> or address bar install icon and tap <strong>Install App / Add to Home Screen</strong>.
+                                </p>
                             )}
                         </div>
 
