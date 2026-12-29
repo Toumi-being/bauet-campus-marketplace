@@ -5,6 +5,14 @@ export default function AdminTransactions({ transactions = [] }) {
     return (
         <AdminLayout title="Campus Transaction Monitor">
             <Head title="Admin — Transactions" />
+            <div className="mb-4 flex justify-end">
+                <a
+                    href="/admin/export/transactions"
+                    className="btn-unx-purple px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                    Export Transactions CSV
+                </a>
+            </div>
             <div className="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-x-auto">
                 <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">

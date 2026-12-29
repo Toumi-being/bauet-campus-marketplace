@@ -47,10 +47,13 @@ class DemoDataSeeder extends Seeder
 </svg>
 SVG;
 
-        $relative = 'uploads/products/'.$filename;
-        Storage::disk('public')->put($relative, $svg);
+        $demoDir = public_path('demo-images');
+        if (! is_dir($demoDir)) {
+            @mkdir($demoDir, 0775, true);
+        }
+        @file_put_contents($demoDir.'/'.$filename, $svg);
 
-        return '/storage/'.$relative;
+        return '/demo-images/'.$filename;
     }
 
     public function run(): void

@@ -161,3 +161,55 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
+
+/* Smooth Dark Mode Theme */
+html.dark {
+    color-scheme: dark;
+}
+html.dark body {
+    background-color: #0f1117;
+    color: #f1f5f9;
+}
+html.dark .glass-nav-unx {
+    background: rgba(18, 21, 30, 0.94);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+html.dark .card-unx,
+html.dark .cat-tile-unx {
+    background: #171b26;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #f1f5f9;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+html.dark .bg-white,
+html.dark .md\:bg-white {
+    background-color: #141824 !important;
+}
+html.dark .bg-\[\#F8F9FA\],
+html.dark .bg-\[\#F8F9FB\],
+html.dark .bg-\[\#F3F4F8\] {
+    background-color: #0f1117 !important;
+}
+html.dark .text-\[\#333333\],
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+html.dark .text-\[\#666666\],
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+    color: #cbd5e1 !important;
+}
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/70 {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark input,
+html.dark select,
+html.dark textarea {
+    background-color: #1e2433 !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}

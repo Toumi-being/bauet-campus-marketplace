@@ -15,6 +15,14 @@ export default function AdminUsers({ users = [] }) {
     return (
         <AdminLayout title="Manage BAUET Students">
             <Head title="Admin — Students" />
+            <div className="mb-4 flex justify-end">
+                <a
+                    href="/admin/export/users"
+                    className="btn-unx-purple px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                    Export Students CSV
+                </a>
+            </div>
             <div className="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-x-auto">
                 <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">

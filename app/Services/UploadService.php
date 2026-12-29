@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\StoredFile;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -27,24 +28,39 @@ class UploadService
             throw new RuntimeException('Only genuine JPG, PNG, or WEBP images are allowed.');
         }
 
-        $ext = self::ALLOWED_MIMES[$info['mime']];
-        $filename = Str::uuid()->toString().'.'.$ext;
-        $relativeDir = 'uploads/'.trim($folder, '/');
-
-        $storedPath = $file->storeAs($relativeDir, $filename, 'public');
-        if (! $storedPath) {
-            throw new RuntimeException('Failed to save uploaded image.');
+        $mime = $info['mime'];
+        $rawBytes = file_get_contents($realPath);
+        if ($rawBytes === false) {
+            throw new RuntimeException('Failed to read uploaded image.');
         }
 
-        return '/storage/'.$storedPath;
+        // Persist in PostgreSQL so images never vanish across ephemeral container restarts (Render/Docker)
+        $uuid = Str::uuid()->toString();
+        StoredFile::create([
+            'uuid' => $uuid,
+            'folder' => trim($folder, '/'),
+            'mime_type' => $mime,
+            'data' => base64_encode($rawBytes),
+        ]);
+
+        return '/media/'.$uuid;
     }
 
     public static function deletePublicFile(?string $publicPath): void
     {
-        if (! $publicPath || ! str_starts_with($publicPath, '/storage/')) {
+        if (! $publicPath) {
             return;
         }
-        $relative = substr($publicPath, strlen('/storage/'));
-        Storage::disk('public')->delete($relative);
+
+        if (str_starts_with($publicPath, '/media/')) {
+            $uuid = substr($publicPath, strlen('/media/'));
+            StoredFile::where('uuid', $uuid)->delete();
+            return;
+        }
+
+        if (str_starts_with($publicPath, '/storage/')) {
+            $relative = substr($publicPath, strlen('/storage/'));
+            Storage::disk('public')->delete($relative);
+        }
     }
 }

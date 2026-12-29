@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6537EB"/>
+      <stop offset="100%" stop-color="#B033DB"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="680" cy="110" r="140" fill="#ffffff" fill-opacity="0.10"/>
+  <circle cx="120" cy="510" r="170" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="64" y="64" width="210" height="36" rx="18" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="169" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">BAUET CAMPUS</text>
+  <text x="400" y="295" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif" font-size="112" text-anchor="middle">🔌</text>
+  <text x="400" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800" fill="#ffffff" text-anchor="middle">ESP32 WiFi + Bluetooth IoT Bundle</text>
+  <text x="400" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#ffffff" fill-opacity="0.88" text-anchor="middle">Swap • Academic Lobby</text>
+</svg>

@@ -218,4 +218,90 @@ class AuthController extends Controller
 
         return redirect()->route('login')->with('info', 'You have been signed out safely.');
     }
+
+    public function showForgotPassword(): Response
+    {
+        return Inertia::render('Auth/ForgotPassword');
+    }
+
+    public function sendResetLink(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'identifier' => ['required', 'string', 'max:190'],
+        ]);
+
+        $identifier = trim($validated['identifier']);
+        $field = str_contains($identifier, '@') ? 'email' : 'student_id';
+
+        $user = User::where($field, strtolower($identifier))
+            ->orWhere('student_id', $identifier)
+            ->first();
+
+        if (! $user) {
+            return back()->withErrors([
+                'identifier' => 'No BAUET account found with that email or Student ID.',
+            ]);
+        }
+
+        $token = VerificationToken::create([
+            'user_id' => $user->id,
+            'token' => Str::random(64),
+            'purpose' => 'password_reset',
+            'expires_at' => now()->addHour(),
+        ]);
+
+        $resetUrl = route('password.reset', ['token' => $token->token]);
+        logger()->info("BAUET Password Reset Link for {$user->email}: {$resetUrl}");
+        AuditService::log('password_reset_requested', $user->id, 'User', $user->id, $user->email, $request);
+
+        return back()
+            ->with('success', 'Password reset link generated! Use the link below to set a new password.')
+            ->with('dev_verify_url', $resetUrl);
+    }
+
+    public function showResetPassword(string $token): Response|RedirectResponse
+    {
+        $record = VerificationToken::where('token', $token)
+            ->where('purpose', 'password_reset')
+            ->first();
+
+        if (! $record || ! $record->isValid()) {
+            return redirect()->route('password.request')
+                ->with('error', 'This password reset link is invalid or has expired. Please request a new one.');
+        }
+
+        return Inertia::render('Auth/ResetPassword', [
+            'token' => $token,
+            'email' => $record->user?->email,
+        ]);
+    }
+
+    public function resetPassword(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'token' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $record = VerificationToken::where('token', $validated['token'])
+            ->where('purpose', 'password_reset')
+            ->first();
+
+        if (! $record || ! $record->isValid()) {
+            return redirect()->route('password.request')
+                ->with('error', 'This password reset link has expired. Please request a new one.');
+        }
+
+        DB::transaction(function () use ($record, $validated) {
+            $record->update(['used_at' => now()]);
+            $record->user->update([
+                'password' => Hash::make($validated['password']),
+            ]);
+        });
+
+        AuditService::log('password_reset_completed', $record->user_id, 'User', $record->user_id, 'Password updated', $request);
+
+        return redirect()->route('login')
+            ->with('success', 'Password updated successfully! You can now sign in with your new password.');
+    }
 }

@@ -9,6 +9,7 @@ export default function Form({ product = null, categories = [], campusSpots = []
         category_id: product?.category_id || categories[0]?.id || '',
         listing_type: product?.listing_type || 'sell',
         price: product?.price ?? '',
+        original_price: product?.original_price ?? '',
         is_negotiable: product?.is_negotiable ?? true,
         item_condition: product?.item_condition || 'good',
         meetup_location: product?.meetup_location || campusSpots[0] || 'BAUET Central Library',
@@ -120,7 +121,23 @@ export default function Form({ product = null, categories = [], campusSpots = []
                                     />
                                     {errors.price && <p className="mt-1 text-xs text-rose-600">{errors.price}</p>}
                                 </div>
-                                <label className="flex items-center gap-2 text-sm font-medium text-slate-700 mt-4 sm:mt-5">
+                                {data.listing_type === 'sell' && (
+                                    <div>
+                                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                            Original / Retail Price ৳ <span className="font-normal text-slate-400">(optional, shows % OFF)</span>
+                                        </label>
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            step="1"
+                                            value={data.original_price}
+                                            onChange={(e) => setData('original_price', e.target.value)}
+                                            placeholder="e.g., 1800"
+                                            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm"
+                                        />
+                                    </div>
+                                )}
+                                <label className="flex items-center gap-2 text-sm font-medium text-slate-700 sm:col-span-2">
                                     <input
                                         type="checkbox"
                                         checked={data.is_negotiable}

@@ -16,20 +16,26 @@ class Product extends Model
         'description',
         'listing_type',
         'price',
+        'original_price',
         'is_negotiable',
         'item_condition',
         'meetup_location',
         'exchange_preference',
         'status',
         'views_count',
+        'is_featured',
+        'bumped_at',
     ];
 
     protected function casts(): array
     {
         return [
             'price' => 'decimal:2',
+            'original_price' => 'decimal:2',
             'is_negotiable' => 'boolean',
             'views_count' => 'integer',
+            'is_featured' => 'boolean',
+            'bumped_at' => 'datetime',
         ];
     }
 
@@ -71,6 +77,11 @@ class Product extends Model
     public function reports(): HasMany
     {
         return $this->hasMany(Report::class, 'reported_product_id');
+    }
+
+    public function questions(): HasMany
+    {
+        return $this->hasMany(ProductQuestion::class)->latest();
     }
 
     public function isAvailable(): bool

@@ -1,5 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { PlusCircle, Package, Repeat, ShoppingBag, Star, Edit3, Trash2, ExternalLink } from 'lucide-react';
+import { PlusCircle, Package, Repeat, ShoppingBag, Star, Edit3, Trash2, ExternalLink, ArrowUpCircle, CheckCircle2, RotateCcw } from 'lucide-react';
 import AppLayout from '@/Layouts/AppLayout';
 
 export default function Dashboard({ listings = [], stats = {} }) {
@@ -98,10 +98,40 @@ export default function Dashboard({ listings = [], stats = {} }) {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center gap-2 shrink-0">
+                                    <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                                         <Link href={`/products/${item.slug}`} className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100" title="View">
                                             <ExternalLink className="w-4 h-4" />
                                         </Link>
+                                        {item.status === 'available' && (
+                                            <>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => router.post(`/products/${item.id}/bump`, {}, { preserveScroll: true })}
+                                                    className="p-2 rounded-xl border border-slate-200 text-[#6537EB] hover:bg-[#6537EB]/10"
+                                                    title="Bump to Top"
+                                                >
+                                                    <ArrowUpCircle className="w-4 h-4" />
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => router.post(`/products/${item.id}/mark-sold`, {}, { preserveScroll: true })}
+                                                    className="p-2 rounded-xl border border-slate-200 text-emerald-600 hover:bg-emerald-50"
+                                                    title="Mark as Sold"
+                                                >
+                                                    <CheckCircle2 className="w-4 h-4" />
+                                                </button>
+                                            </>
+                                        )}
+                                        {['sold', 'closed', 'exchanged'].includes(item.status) && (
+                                            <button
+                                                type="button"
+                                                onClick={() => router.post(`/products/${item.id}/relist`, {}, { preserveScroll: true })}
+                                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-700 hover:bg-emerald-100"
+                                                title="Relist Item"
+                                            >
+                                                <RotateCcw className="w-3.5 h-3.5" /> Relist
+                                            </button>
+                                        )}
                                         {['available', 'closed'].includes(item.status) && (
                                             <>
                                                 <Link href={`/products/${item.id}/edit`} className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700" title="Edit">

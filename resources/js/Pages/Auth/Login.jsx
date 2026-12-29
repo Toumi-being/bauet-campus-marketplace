@@ -62,15 +62,20 @@ export default function Login() {
                         {errors.password && <p className="mt-1.5 text-xs font-medium text-[#E84852]">{errors.password}</p>}
                     </div>
 
-                    <label className="flex items-center gap-2 text-sm text-[#666666]">
-                        <input
-                            type="checkbox"
-                            checked={data.remember}
-                            onChange={(e) => setData('remember', e.target.checked)}
-                            className="rounded border-slate-300 text-[#6537EB] focus:ring-[#6537EB]"
-                        />
-                        Keep me signed in
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                        <label className="flex items-center gap-2 text-sm text-[#666666]">
+                            <input
+                                type="checkbox"
+                                checked={data.remember}
+                                onChange={(e) => setData('remember', e.target.checked)}
+                                className="rounded border-slate-300 text-[#6537EB] focus:ring-[#6537EB]"
+                            />
+                            Keep me signed in
+                        </label>
+                        <Link href="/forgot-password" className="text-xs font-bold text-[#6537EB] hover:underline">
+                            Forgot password?
+                        </Link>
+                    </div>
 
                     <button
                         type="submit"

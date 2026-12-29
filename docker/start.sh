@@ -17,6 +17,10 @@ export SESSION_DRIVER=cookie
 export CACHE_STORE=file
 
 php artisan storage:link --force || true
+mkdir -p storage/app/public/uploads/products
+if [ -d public/demo-images ]; then
+    cp -n public/demo-images/*.svg storage/app/public/uploads/products/ 2>/dev/null || true
+fi
 php artisan optimize:clear || true
 
 # Cache config, routes, and views for maximum PHP response speed

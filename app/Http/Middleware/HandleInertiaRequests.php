@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\CartItem;
 use App\Models\Category;
 use App\Models\Message;
 use App\Models\Notification;
@@ -22,7 +23,7 @@ class HandleInertiaRequests extends Middleware
     {
         $user = $request->user();
 
-        $counts = ['notifications' => 0, 'messages' => 0];
+        $counts = ['notifications' => 0, 'messages' => 0, 'cart' => 0];
         if ($user) {
             $counts = Cache::remember("nav_counts_u{$user->id}", 15, function () use ($user) {
                 return [
@@ -32,6 +33,7 @@ class HandleInertiaRequests extends Middleware
                     'messages' => Message::where('receiver_id', $user->id)
                         ->where('is_read', false)
                         ->count(),
+                    'cart' => CartItem::where('user_id', $user->id)->count(),
                 ];
             });
         }

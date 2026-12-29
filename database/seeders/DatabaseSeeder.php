@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Announcement;
 use App\Models\Category;
+use App\Models\Coupon;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -51,5 +53,37 @@ class DatabaseSeeder extends Seeder
                 'status' => 'active',
             ]
         );
+
+        // Seed default campus promo coupons
+        Coupon::firstOrCreate(
+            ['code' => 'BAUET10'],
+            [
+                'description' => '10% campus student discount on orders ৳300+',
+                'discount_type' => 'percent',
+                'discount_value' => 10,
+                'min_order' => 300,
+                'is_active' => true,
+            ]
+        );
+
+        Coupon::firstOrCreate(
+            ['code' => 'FRESHERS50'],
+            [
+                'description' => 'Flat ৳50 off for BAUET students on orders ৳500+',
+                'discount_type' => 'fixed',
+                'discount_value' => 50,
+                'min_order' => 500,
+                'is_active' => true,
+            ]
+        );
+
+        if (Announcement::count() === 0) {
+            Announcement::create([
+                'title' => 'Semester Kickoff Campus Deals',
+                'message' => 'Use code BAUET10 for 10% off or FRESHERS50 for ৳50 off at cart checkout! Always meet at verified BAUET campus spots.',
+                'type' => 'promo',
+                'is_active' => true,
+            ]);
+        }
     }
 }

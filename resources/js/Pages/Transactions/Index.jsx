@@ -12,6 +12,7 @@ import {
     Banknote,
     Landmark,
     ShieldCheck,
+    Printer,
 } from 'lucide-react';
 import AppLayout from '@/Layouts/AppLayout';
 
@@ -107,6 +108,37 @@ export default function TransactionsIndex({ transactions = [] }) {
                 setReviewTx(null);
             },
         });
+    };
+
+    const printReceipt = (tx) => {
+        const itemsHtml = (tx.items || [])
+            .map((it) => `<tr><td style="padding:8px;border-bottom:1px solid #eee">${it.product?.title || 'Item'}</td><td style="padding:8px;border-bottom:1px solid #eee;text-align:right">৳${Number(it.agreed_price || tx.agreed_amount || 0).toLocaleString()}</td></tr>`)
+            .join('');
+        const win = window.open('', '_blank', 'width=640,height=720');
+        if (!win) return;
+        win.document.write(`
+            <html><head><title>BAUETExchange Receipt - ${tx.transaction_code}</title></head>
+            <body style="font-family:Segoe UI,Arial,sans-serif;padding:32px;color:#222">
+                <h2 style="margin:0;color:#6537EB">BAUETExchange — Campus Deal Receipt</h2>
+                <p style="margin:4px 0 20px;color:#666;font-size:13px">Bangladesh Army University of Engineering &amp; Technology, Qadirabad Cantonment</p>
+                <div style="background:#f8f9fa;padding:14px;border-radius:10px;font-size:13px;margin-bottom:20px">
+                    <div><strong>Receipt Code:</strong> ${tx.transaction_code}</div>
+                    <div><strong>Type:</strong> ${tx.transaction_type.toUpperCase()} • <strong>Status:</strong> ${tx.status.toUpperCase()}</div>
+                    <div><strong>Buyer / Initiator:</strong> ${tx.initiator?.full_name || ''} (${tx.initiator?.department || ''})</div>
+                    <div><strong>Seller / Partner:</strong> ${tx.counterparty?.full_name || ''} (${tx.counterparty?.department || ''})</div>
+                    <div><strong>Meetup Spot:</strong> ${tx.meetup_location || 'BAUET Campus'}</div>
+                    <div><strong>Payment:</strong> ${(tx.payment_method || 'cash').toUpperCase()} (${(tx.payment_status || 'unpaid').toUpperCase()})${tx.payment_reference ? ` • Ref: ${tx.payment_reference}` : ''}</div>
+                </div>
+                <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:20px">
+                    <thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid #6537EB">Item</th><th style="text-align:right;padding:8px;border-bottom:2px solid #6537EB">Amount</th></tr></thead>
+                    <tbody>${itemsHtml}</tbody>
+                </table>
+                <div style="text-align:right;font-size:18px;font-weight:800;color:#FA5A39">Total: ৳${Number(tx.agreed_amount || 0).toLocaleString()}</div>
+                <p style="margin-top:32px;font-size:11px;color:#888">Generated via BAUETExchange Verified Campus Marketplace.</p>
+                <script>window.onload=function(){window.print();}</script>
+            </body></html>
+        `);
+        win.document.close();
     };
 
     const selectedGateway = GATEWAYS.find((g) => g.id === payForm.data.payment_method) || GATEWAYS[0];
@@ -267,6 +299,15 @@ export default function TransactionsIndex({ transactions = [] }) {
                                             {tx.status === 'completed' && tx.has_reviewed && (
                                                 <span className="text-xs font-bold text-emerald-700">Review submitted ✓</span>
                                             )}
+
+                                            <button
+                                                type="button"
+                                                onClick={() => printReceipt(tx)}
+                                                className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-[#6537EB] hover:text-[#6537EB]"
+                                                title="Print / Download Receipt"
+                                            >
+                                                <Printer className="w-3.5 h-3.5" /> Receipt
+                                            </button>
                                         </div>
                                     </div>
                                 </div>

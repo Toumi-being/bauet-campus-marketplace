@@ -9,6 +9,7 @@ import {
     Store,
     LogOut,
     Shield,
+    Megaphone,
 } from 'lucide-react';
 import FlashToast from '@/Components/FlashToast';
 
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
     { href: '/admin', label: 'Overview', Icon: LayoutDashboard },
     { href: '/admin/users', label: 'Students', Icon: Users },
     { href: '/admin/categories', label: 'Categories', Icon: FolderKanban },
+    { href: '/admin/announcements', label: 'Banners & Promos', Icon: Megaphone },
     { href: '/admin/reports', label: 'Reports & Moderation', Icon: Flag },
     { href: '/admin/transactions', label: 'Transactions', Icon: ArrowLeftRight },
     { href: '/admin/logs', label: 'Activity Logs', Icon: Activity },
